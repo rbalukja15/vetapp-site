@@ -29,5 +29,5 @@ reserved for the app for new clinics; don't point it at this site.
 ## Rules
 
 - No real clinic data or the current clinic's name, in copy or screenshots.
-- Placeholders still to fill: phone, price. The contact address
+- Placeholders still to fill: price. The contact address
   `hello@vetapp.al` relies on Cloudflare Email Routing.
