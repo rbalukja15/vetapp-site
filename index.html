@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="VetApp is clinic management software for veterinarians: clients, pets, appointments, invoices, inventory and expenses, in Albanian and English.">
+<meta name="description" content="VetApp is software for veterinary clinics in Albania: pet records, visit notes, vaccine reminders on WhatsApp, appointments, invoices, stock with expiry dates and profit, in Albanian and English.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>VetApp for Clinics</title>
 <link rel="canonical" href="https://vetapp.al/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vetapp.al/">
 <meta property="og:title" content="VetApp for Clinics">
-<meta property="og:description" content="Clinic management software for veterinarians, in Albanian and English.">
+<meta property="og:description" content="Pet records, vaccine reminders, invoices, stock and profit in one app for veterinary clinics. Free 30-day trial, setup and data import included.">
 <meta property="og:image" content="https://vetapp.al/img/en-dashboard.webp">
 <meta name="theme-color" content="#EFEEE7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1A17" media="(prefers-color-scheme: dark)">
@@ -134,37 +134,58 @@ section.alt{background:var(--paper);border-block:1px solid var(--line)}
 .head p{margin-top:14px;color:var(--muted);font-size:1.0625rem}
 @media (max-width:760px){section{padding:64px 0}}
 
-/* Features */
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.feat .ico{width:40px;height:40px;border-radius:12px;background:var(--primary-tint);color:var(--link);display:grid;place-items:center}
-.feat p{color:var(--muted);font-size:.9375rem}
-@media (max-width:900px){.features{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:600px){.features{grid-template-columns:1fr}}
+.hero h1 .accent{color:var(--link)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;padding:0;list-style:none;font-size:.875rem;color:var(--muted)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg.i{width:18px;height:18px;color:var(--ok)}
 
-/* Screen tour */
-.tour-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.tour-bar .seg button{min-height:40px;padding:0 16px;font-size:.875rem}
-.tour-bar small{color:var(--muted);font-size:.8125rem}
+/* Benefit strip under the hero */
+.tile .ico,.mod .ico,.why .ico{width:40px;height:40px;border-radius:12px;background:var(--primary-tint);color:var(--link);display:grid;place-items:center;flex:none}
+.tile h3{font-size:1.0625rem;margin-top:4px}
+.tile p{color:var(--muted);font-size:.875rem}
 
-/* A day at the clinic: list rows, like the dashboard's due list. */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-@media (max-width:900px){.split{grid-template-columns:1fr;gap:32px}}
-.rows{list-style:none;margin:0;padding:0}
-.rows li{display:grid;grid-template-columns:64px 1fr;gap:4px 14px;padding:14px 4px;border-bottom:1px solid var(--line-soft)}
-.rows li:last-child{border-bottom:0}
-.rows time{font-variant-numeric:tabular-nums;grid-row:span 2;font-weight:600;color:var(--link);font-size:.875rem;padding-top:1px}
-.rows b{font-weight:600}
-.rows span{color:var(--muted);font-size:.875rem}
+/* Feature catalogue: grouped cards */
+.group+.group{margin-top:36px}
+.group-h{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.group-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.mod .card{flex-direction:row;align-items:flex-start;gap:14px;padding:16px}
+.mod .ico{width:36px;height:36px;border-radius:10px}
+.mod .ico svg.i{width:18px;height:18px}
+.mod h3{font-size:.9375rem;margin-bottom:4px}
+.mod p{color:var(--muted);font-size:.875rem;line-height:1.5}
 
-/* Team */
+/* Closer look: alternating text and screenshot */
+.dive{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.dive+.dive{margin-top:96px}
+.dive.flip .dive-media{order:-1}
+.dive.flip{grid-template-columns:7fr 5fr}
+.dive h2{margin-top:14px}
+.dive .lead{font-size:1.0625rem;margin-top:14px}
+.dive .checks{margin-top:22px}
+@media (max-width:900px){
+  .dive,.dive.flip{grid-template-columns:1fr;gap:28px}
+  .dive.flip .dive-media{order:0}
+  .dive+.dive{margin-top:72px}
+}
+
+/* Why VetApp */
+.whys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.why p{color:var(--muted);font-size:.9375rem}
+@media (max-width:1000px){.whys{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.whys{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;list-style:none;padding:0;counter-reset:step}
+.steps .card{gap:8px}
+.steps li{counter-increment:step}
+.steps .num::before{content:counter(step)}
+.num{width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:600;font-size:.875rem}
+.steps p{color:var(--muted);font-size:.9375rem}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.sub-h{margin:48px 0 0;font-size:1.25rem;letter-spacing:-.02em}
+
 .checks{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
 .checks li{display:flex;gap:12px;align-items:flex-start}
 .checks svg.i{color:var(--ok);width:20px;height:20px;margin-top:1px}
-.role{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line-soft)}
-.role:last-of-type{border-bottom:0}
-.role div{min-width:0}
-.role b{display:block;font-weight:600}
-.role span{display:block;color:var(--muted);font-size:.875rem}
 .note{font-size:.8125rem;color:var(--muted)}
 
 /* Pricing */
@@ -175,27 +196,40 @@ section.alt{background:var(--paper);border-block:1px solid var(--line)}
 .prices .checks{margin:4px 0 8px}
 .prices .btn{margin-top:auto;align-self:flex-start}
 
-/* Contact */
-.channels{display:grid;gap:0}
-.channel{display:flex;align-items:center;gap:14px;padding:14px 6px;border-bottom:1px solid var(--line-soft);color:var(--ink);text-decoration:none;border-radius:10px}
-.channel:last-child{border-bottom:0}
-.channel:hover{background:var(--tray)}
-.channel .ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--primary-tint);color:var(--link);flex:none}
-.channel div{min-width:0}
-.channel small{display:block;color:var(--muted);font-size:.8125rem}
-.channel b{display:block;font-weight:600;overflow-wrap:anywhere}
-.channel .go{margin-left:auto;color:var(--muted)}
+/* FAQ */
+.faq{display:grid;gap:8px;max-width:860px}
+.faq details{background:var(--card);border:1px solid var(--line-soft);border-radius:12px}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg.i{color:var(--muted);transition:transform .15s}
+.faq details[open] summary svg.i{transform:rotate(90deg)}
+.faq details p{padding:0 18px 18px;color:var(--muted);max-width:720px}
 
-/* Footer, in the app sidebar's ink. */
-footer{background:var(--nav);color:var(--nav-text);padding:40px 0 28px}
-footer .brand{color:var(--nav-text)}
-footer .brand svg{fill:var(--nav-active)}
-footer .brand small{color:var(--nav-muted)}
+/* Closing call to action, in the app sidebar's ink */
+.cta{background:var(--nav);color:var(--nav-text);border-radius:24px;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.cta h2{color:var(--nav-text)}
+.cta p{color:var(--nav-muted);margin-top:14px;font-size:1.0625rem}
+.cta .channels{display:grid;gap:8px}
+.channel{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--nav-line);border-radius:14px;color:var(--nav-text);text-decoration:none;background:rgba(237,232,220,.04)}
+.channel:hover{background:rgba(237,232,220,.09)}
+.channel .ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(136,187,178,.16);color:var(--nav-active);flex:none}
+.channel.main .ico{background:var(--nav-active);color:var(--nav)}
+.channel div{min-width:0}
+.channel small{display:block;color:var(--nav-muted);font-size:.8125rem}
+.channel b{display:block;font-weight:600;overflow-wrap:anywhere}
+.channel .go{margin-left:auto;color:var(--nav-muted)}
+@media (max-width:900px){.cta{grid-template-columns:1fr;padding:36px 24px;border-radius:20px}}
+@media (max-width:480px){.wrap.cta-wrap{width:calc(100% - 24px)}}
+
+/* Footer */
+footer{padding:40px 0 28px;border-top:1px solid var(--line);margin-top:88px}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px}
-.foot nav a{color:var(--nav-text);text-decoration:none;font-size:.875rem;padding:8px 12px;border-radius:10px}
-.foot nav a:hover{background:rgba(237,232,220,.08)}
-.legal{margin-top:28px;padding-top:20px;border-top:1px solid var(--nav-line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.8125rem;color:var(--nav-muted)}
+.foot nav a{color:var(--muted);text-decoration:none;font-size:.875rem;padding:8px 12px;border-radius:10px}
+.foot nav a:hover{background:var(--tray);color:var(--ink)}
+.legal{margin-top:24px;padding-top:20px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.8125rem;color:var(--muted)}
+.legal a{color:var(--muted)}
+@media (max-width:760px){footer{margin-top:64px}}
 </style>
 </head>
 <body id="top">
@@ -216,6 +250,21 @@ footer .brand small{color:var(--nav-muted)}
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3 .79.8-2.92-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.23-.73-.65-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+  <symbol id="i-syringe" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><path d="M9 1h6v2h-2v2h3v2h-1v9.5L12 19l-3-2.5V7H8V5h3V3H9z"/><path d="M11.4 18.5h1.2V23h-1.2z"/></g></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></symbol>
+  <symbol id="i-medication" viewBox="0 0 24 24"><path d="M6 3h12v2H6zm11 3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 9h-2.5v2.5h-3V15H8v-3h2.5V9.5h3V12H16v3z"/></symbol>
+  <symbol id="i-science" viewBox="0 0 24 24"><path d="M19.8 18.4 14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="m12 21.35-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14c1.1 0 2 .9 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></symbol>
 </svg>
 
 <header>
@@ -226,15 +275,15 @@ footer .brand small{color:var(--nav-muted)}
     </a>
     <nav class="links" aria-label="Sections">
       <a href="#features" data-i18n="nav.features">Features</a>
-      <a href="#screens" data-i18n="nav.screens">Screens</a>
+      <a href="#why" data-i18n="nav.why">Why VetApp</a>
       <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
     </nav>
     <div class="seg lang" role="group" aria-label="Language">
       <button type="button" data-lang="sq" aria-pressed="false">AL</button>
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
     </div>
-    <a class="btn btn-primary btn-sm" href="#contact" data-i18n="cta.demo">Book a demo</a>
+    <a class="btn btn-primary btn-sm" href="#contact"><span data-i18n="cta.demo">Book a demo</span></a>
   </div>
 </header>
 
@@ -242,14 +291,18 @@ footer .brand small{color:var(--nav-muted)}
   <div class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="pill pill-primary" data-i18n="hero.eyebrow">Clinic software for veterinarians</span>
-        <h1 data-i18n="hero.title">Your whole clinic, from the first visit to the last invoice.</h1>
-        <p class="lead" data-i18n="hero.lead">Clients, pets, appointments, invoices, stock and expenses in one place, in Albanian or English. Built with a working clinic and used there every day.</p>
+        <span class="pill pill-primary" data-i18n="hero.eyebrow">Software for veterinary clinics in Albania</span>
+        <h1><span data-i18n="hero.t1">Less paperwork.</span><br><span class="accent" data-i18n="hero.t2">More time for the animals.</span></h1>
+        <p class="lead" data-i18n="hero.lead">VetApp keeps every pet's medical record, the appointment book, vaccine reminders, invoices and stock in one place. Your team works from the computer, a tablet or a phone, in Albanian or English.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#contact" data-i18n="cta.demo">Book a demo</a>
-          <a class="btn btn-outlined" href="#screens" data-i18n="cta.see">See the app</a>
+          <a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.trial">Try it free for 30 days</span></a>
+          <a class="btn btn-outlined" href="#features"><span data-i18n="cta.features">See every feature</span></a>
         </div>
-        <p class="proof"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.proof">In daily use at a veterinary clinic in Albania.</span></p>
+        <ul class="trust">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.k1">No card needed</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.k2">We set it up and move your data</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.k3">In daily use at an Albanian clinic</span></li>
+        </ul>
       </div>
       <div class="stage">
         <div class="frame"><img data-shot="dashboard" src="img/en-dashboard.webp" width="1800" height="1125" alt="The VetApp dashboard with sample data" data-i18n-alt="alt.dashboard" fetchpriority="high"></div>
@@ -259,101 +312,167 @@ footer .brand small{color:var(--nav-muted)}
   </div>
 
   <div class="wrap">
-    <div class="tiles" aria-label="At a glance" data-i18n-aria="facts.label">
-      <div class="panel tile"><div class="card"><p class="label"><svg class="i" aria-hidden="true"><use href="#i-translate"/></svg><span data-i18n="t1.l">Language</span></p><strong data-i18n="t1.v">Albanian and English</strong><span class="sub" data-i18n="t1.s">Each user picks their own</span></div></div>
-      <div class="panel tile"><div class="card"><p class="label"><svg class="i" aria-hidden="true"><use href="#i-devices"/></svg><span data-i18n="t2.l">Devices</span></p><strong data-i18n="t2.v">Computer, tablet, phone</strong><span class="sub" data-i18n="t2.s">Nothing to install</span></div></div>
-      <div class="panel tile"><div class="card"><p class="label"><svg class="i" aria-hidden="true"><use href="#i-backup"/></svg><span data-i18n="t3.l">Your data</span></p><strong data-i18n="t3.v">Backed up every day</strong><span class="sub" data-i18n="t3.s">Kept in Europe</span></div></div>
-      <div class="panel tile"><div class="card"><p class="label"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="t4.l">Access</span></p><strong data-i18n="t4.v">Roles and permissions</strong><span class="sub" data-i18n="t4.s">Everyone sees what they need</span></div></div>
+    <div class="tiles">
+      <div class="panel tile"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-syringe"/></svg></span><h3 data-i18n="b1.t">No vaccine forgotten</h3><p data-i18n="b1.d">Every due dose on one list, with a WhatsApp reminder in one tap.</p></div></div>
+      <div class="panel tile"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></span><h3 data-i18n="b2.t">Invoice in a minute</h3><p data-i18n="b2.d">The visit turns into an invoice and the stock updates itself.</p></div></div>
+      <div class="panel tile"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-inventory"/></svg></span><h3 data-i18n="b3.t">Stock under control</h3><p data-i18n="b3.d">Low stock and expiring lots show up before they cost you.</p></div></div>
+      <div class="panel tile"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg></span><h3 data-i18n="b4.t">Know your real profit</h3><p data-i18n="b4.d">Revenue minus product cost and expenses, month by month.</p></div></div>
     </div>
   </div>
 
   <section id="features">
     <div class="wrap">
       <div class="head">
-        <span class="pill pill-neutral" data-i18n="f.eyebrow">What's inside</span>
-        <h2 data-i18n="f.title">Everything the front desk and the vets need, without the paper.</h2>
+        <span class="pill pill-neutral" data-i18n="f.eyebrow">Features</span>
+        <h2 data-i18n="f.title">Everything a clinic needs, in one app.</h2>
+        <p data-i18n="f.lead">More than 20 tools, built together with a working clinic. This is what your team gets from the first day.</p>
       </div>
-      <div class="features">
-        <div class="panel feat"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-dashboard"/></svg></span><h3 data-i18n="f1.t">Dashboard</h3><p data-i18n="f1.d">Today's appointments, vaccines coming due, low stock and unpaid invoices on one screen when you open the app.</p></div></div>
-        <div class="panel feat"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pets"/></svg></span><h3 data-i18n="f2.t">Clients and pets</h3><p data-i18n="f2.d">Full history for every animal: visits, vaccinations, medications, illnesses and notes, linked to the owner.</p></div></div>
-        <div class="panel feat"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-event"/></svg></span><h3 data-i18n="f3.t">Appointments</h3><p data-i18n="f3.d">A calendar for the whole team, with one-tap WhatsApp reminders for owners and follow-ups after the visit.</p></div></div>
-        <div class="panel feat"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></span><h3 data-i18n="f4.t">Invoices and payments</h3><p data-i18n="f4.d">Turn a visit into an invoice in a few taps, take partial payments, print a PDF and see who still owes what.</p></div></div>
-        <div class="panel feat"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-inventory"/></svg></span><h3 data-i18n="f5.t">Inventory and suppliers</h3><p data-i18n="f5.d">Medicines and products with stock levels, purchase orders, supplier balances and a warning before you run out.</p></div></div>
-        <div class="panel feat"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg></span><h3 data-i18n="f6.t">Statistics and expenses</h3><p data-i18n="f6.d">Revenue, profit after expenses, best-selling services and monthly trends, with CSV export for your accountant.</p></div></div>
+      <div class="group">
+        <h3 class="group-h" data-i18n="g1">Medical records</h3>
+        <div class="mods">
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pets"/></svg></span><div><h3 data-i18n="g1.m1.t">Pet record</h3><p data-i18n="g1.m1.d">Species, breed, age, weight and the full history of every animal, linked to its owner.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-notes"/></svg></span><div><h3 data-i18n="g1.m2.t">Visit notes (SOAP)</h3><p data-i18n="g1.m2.d">Complaint, exam, diagnosis and plan, with temperature, heart rate and a weight chart over time.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-syringe"/></svg></span><div><h3 data-i18n="g1.m3.t">Vaccines and booklet</h3><p data-i18n="g1.m3.d">Vaccinations and antiparasitics with their next due date. Print the vaccine booklet and rabies certificate as PDF.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-medication"/></svg></span><div><h3 data-i18n="g1.m4.t">Prescriptions</h3><p data-i18n="g1.m4.d">Write a prescription with the dose per kg worked out from the pet's weight, and print it for the owner.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-science"/></svg></span><div><h3 data-i18n="g1.m5.t">Lab results</h3><p data-i18n="g1.m5.d">Record blood work and other tests with their values, and keep the lab's report attached.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><div><h3 data-i18n="g1.m6.t">Several pets at once</h3><p data-i18n="g1.m6.d">Vaccinate a litter or all of an owner's animals in one step, and invoice them together.</p></div></div></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3 class="group-h" data-i18n="g2">Front desk</h3>
+        <div class="mods">
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-dashboard"/></svg></span><div><h3 data-i18n="g2.m1.t">Dashboard</h3><p data-i18n="g2.m1.d">Today's appointments, vaccines due today and this week, low stock and this month's revenue.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-event"/></svg></span><div><h3 data-i18n="g2.m2.t">Appointment calendar</h3><p data-i18n="g2.m2.d">Day and week views for the whole team, with repeat visits booked every few weeks.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><div><h3 data-i18n="g2.m3.t">Follow-ups and WhatsApp</h3><p data-i18n="g2.m3.d">A call list of due and overdue treatments. One tap opens WhatsApp with the message already written.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-people"/></svg></span><div><h3 data-i18n="g2.m4.t">Clients</h3><p data-i18n="g2.m4.d">Find any owner or pet in seconds from the search bar, with their balance, visits and notes.</p></div></div></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3 class="group-h" data-i18n="g3">Money</h3>
+        <div class="mods">
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></span><div><h3 data-i18n="g3.m1.t">Invoices and payments</h3><p data-i18n="g3.m1.d">Invoice services and products, take partial payments, print a PDF and see who still owes.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></span><div><h3 data-i18n="g3.m2.t">Expenses</h3><p data-i18n="g3.m2.d">Rent, salaries, utilities and the clinic's other costs, sorted into 12 categories.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg></span><div><h3 data-i18n="g3.m3.t">Statistics</h3><p data-i18n="g3.m3.d">Revenue, profit and margin by day and category, best sellers, and CSV export for your accountant.</p></div></div></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3 class="group-h" data-i18n="g4">Stock</h3>
+        <div class="mods">
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-inventory"/></svg></span><div><h3 data-i18n="g4.m1.t">Inventory</h3><p data-i18n="g4.m1.d">Medicines and products with stock levels, cost, margin and a reorder point for each.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3 data-i18n="g4.m2.t">Lots and expiry dates</h3><p data-i18n="g4.m2.d">Record the lot and expiry date on delivery, see what expires soon and take it off the shelf.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></span><div><h3 data-i18n="g4.m3.t">Purchases and suppliers</h3><p data-i18n="g4.m3.d">Purchase orders, deliveries into stock and what you owe each supplier.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></span><div><h3 data-i18n="g4.m4.t">Services price list</h3><p data-i18n="g4.m4.d">Your consultations, surgeries and vaccines with their prices, started from a ready-made list.</p></div></div></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3 class="group-h" data-i18n="g5">Running the clinic</h3>
+        <div class="mods">
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3 data-i18n="g5.m1.t">Users and permissions</h3><p data-i18n="g5.m1.d">Roles for vets and the front desk, and fine control over who sees prices, profit or expenses.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-history"/></svg></span><div><h3 data-i18n="g5.m2.t">Activity log</h3><p data-i18n="g5.m2.d">See who changed what and when, with the record before and after.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><div><h3 data-i18n="g5.m3.t">Excel import</h3><p data-i18n="g5.m3.d">Bring in your clients, pets, services, products and suppliers from a spreadsheet.</p></div></div></div>
+          <div class="panel mod"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-translate"/></svg></span><div><h3 data-i18n="g5.m4.t">Albanian and English</h3><p data-i18n="g5.m4.d">Every screen, PDF and message in both languages. Each user picks their own.</p></div></div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="screens" class="alt">
+  <section id="tour" class="alt">
     <div class="wrap">
       <div class="head">
-        <span class="pill pill-neutral" data-i18n="s.eyebrow">Screens</span>
-        <h2 data-i18n="s.title">The real app, not a mock-up.</h2>
+        <span class="pill pill-neutral" data-i18n="x.eyebrow">A closer look</span>
+        <h2 data-i18n="x.title">Built for how a clinic really works.</h2>
+        <p data-i18n="x.note">Screenshots from the real app, with made-up names and numbers.</p>
       </div>
-      <div class="tour-bar">
-        <div class="seg" role="tablist" aria-label="Screens" data-i18n-aria="s.eyebrow">
-          <button type="button" role="tab" id="tab-calendar" aria-controls="tour-panel" aria-selected="true" data-tab="calendar" data-i18n="s.calendar">Calendar</button>
-          <button type="button" role="tab" id="tab-pet" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="pet" data-i18n="s.pet">Pet record</button>
-          <button type="button" role="tab" id="tab-invoice" aria-controls="tour-panel" aria-selected="false" tabindex="-1" data-tab="invoice" data-i18n="s.invoice">Invoice</button>
+      <div class="dive">
+        <div>
+          <span class="pill pill-primary" data-i18n="x1.p">Follow-ups</span>
+          <h2 data-i18n="x1.t">Every vaccine on time, without a notebook.</h2>
+          <p class="lead" data-i18n="x1.l">VetApp works out when each vaccine and antiparasitic is due and lists every pet that needs a call, soonest first.</p>
+          <ul class="checks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x1.b1">Overdue and due-soon doses on one list, with how many days late</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x1.b2">One tap writes the WhatsApp message, signed with your clinic's name and phone</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x1.b3">Book the next visit straight from the list and see who was already called</span></li>
+          </ul>
         </div>
-        <small data-i18n="s.note">Screenshots use made-up names and numbers.</small>
+        <div class="dive-media"><div class="frame"><img data-shot="followups" src="img/en-followups.webp" width="1400" height="1067" alt="The follow-ups list with vaccines due and overdue" data-i18n-alt="alt.followups" loading="lazy"></div></div>
       </div>
-      <div class="frame" id="tour-panel" role="tabpanel" aria-labelledby="tab-calendar">
-        <img id="tour-img" data-shot="calendar" src="img/en-calendar.webp" width="1600" height="1000" alt="" loading="lazy">
+      <div class="dive flip">
+        <div>
+          <span class="pill pill-primary" data-i18n="x2.p">Medical record</span>
+          <h2 data-i18n="x2.t">The whole history of every animal, on one page.</h2>
+          <p class="lead" data-i18n="x2.l">Vaccinations, treatments, visit notes, lab results and documents sit together, so any vet can pick up where the last one left off.</p>
+          <ul class="checks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x2.b1">Vaccine booklet and rabies certificate printed in Albanian or English</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x2.b2">Weight, temperature and heart rate charted from visit to visit</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x2.b3">Prescriptions with the dose per kg, ready to print</span></li>
+          </ul>
+        </div>
+        <div class="dive-media"><div class="frame"><img data-shot="pet" src="img/en-pet.webp" width="1400" height="1067" alt="A pet record in VetApp, with its vaccinations" data-i18n-alt="alt.pet" loading="lazy"></div></div>
+      </div>
+      <div class="dive">
+        <div>
+          <span class="pill pill-primary" data-i18n="x3.p">Invoices</span>
+          <h2 data-i18n="x3.t">From the exam table to a paid invoice in a minute.</h2>
+          <p class="lead" data-i18n="x3.l">Add services and products, take cash or card, and print a clean PDF with your clinic's details.</p>
+          <ul class="checks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x3.b1">Partial payments, and what each client still owes</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x3.b2">Products sold come off the stock by themselves</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x3.b3">Find any invoice by period, client, pet or payment method</span></li>
+          </ul>
+        </div>
+        <div class="dive-media"><div class="frame"><img data-shot="invoice" src="img/en-invoice.webp" width="1400" height="1067" alt="An invoice in VetApp, with its items and payment" data-i18n-alt="alt.invoice" loading="lazy"></div></div>
+      </div>
+      <div class="dive flip">
+        <div>
+          <span class="pill pill-primary" data-i18n="x4.p">Inventory</span>
+          <h2 data-i18n="x4.t">Know what's on the shelf, and what is about to expire.</h2>
+          <p class="lead" data-i18n="x4.l">Stock moves with every sale and every delivery, so the numbers on screen match the shelf.</p>
+          <ul class="checks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x4.b1">A warning when a product runs low, and restocking in a few clicks</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x4.b2">Lots and expiry dates, with a list of what expires soon</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x4.b3">Cost, price and margin for every product</span></li>
+          </ul>
+        </div>
+        <div class="dive-media"><div class="frame"><img data-shot="inventory" src="img/en-inventory.webp" width="1400" height="1067" alt="The inventory list with stock levels and margins" data-i18n-alt="alt.inventory" loading="lazy"></div></div>
+      </div>
+      <div class="dive">
+        <div>
+          <span class="pill pill-primary" data-i18n="x5.p">Statistics</span>
+          <h2 data-i18n="x5.t">See what the clinic really earns.</h2>
+          <p class="lead" data-i18n="x5.l">Revenue, profit and expenses side by side, by day, month or category.</p>
+          <ul class="checks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x5.b1">Net profit after rent, salaries and other costs</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x5.b2">Best-selling services and products, and what is running low</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="x5.b3">CSV export for your accountant</span></li>
+          </ul>
+        </div>
+        <div class="dive-media"><div class="frame"><img data-shot="statistics" src="img/en-statistics.webp" width="1400" height="1067" alt="Statistics with revenue by day and by category" data-i18n-alt="alt.statistics" loading="lazy"></div></div>
       </div>
     </div>
   </section>
 
-  <section id="day">
-    <div class="wrap split">
+  <section id="why">
+    <div class="wrap">
       <div class="head">
-        <span class="pill pill-neutral" data-i18n="d.eyebrow">A day at the clinic</span>
-        <h2 data-i18n="d.title">One record follows the animal through the whole visit.</h2>
-        <p data-i18n="d.lead">From the first look at the day to the invoice, nothing is typed twice.</p>
+        <span class="pill pill-neutral" data-i18n="w.eyebrow">Why VetApp</span>
+        <h2 data-i18n="w.title">The software is half of it. The other half is us.</h2>
       </div>
-      <div class="panel">
-        <div class="card">
-          <p class="label"><svg class="i" aria-hidden="true"><use href="#i-event"/></svg><span data-i18n="d.today">Today</span></p>
-          <ol class="rows">
-            <li><time>08:45</time><b data-i18n="d1.t">Open the day</b><span data-i18n="d1.d">The dashboard shows who is coming, which vaccines are due and what is running low.</span></li>
-            <li><time>09:30</time><b data-i18n="d2.t">Check in</b><span data-i18n="d2.d">Find the client or pet in seconds from the search bar. New clients take under a minute.</span></li>
-            <li><time>09:50</time><b data-i18n="d3.t">Record the visit</b><span data-i18n="d3.d">The vet adds the diagnosis, treatment, products used and the next vaccination date.</span></li>
-            <li><time>10:05</time><b data-i18n="d4.t">Invoice and go</b><span data-i18n="d4.d">The visit becomes an invoice, stock updates by itself and the owner gets a reminder later.</span></li>
-          </ol>
-        </div>
+      <div class="whys">
+        <div class="panel why"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><h3 data-i18n="w1.t">We move your data</h3><p data-i18n="w1.d">Send us your Excel files or paper lists, and we load clients, pets, services and stock before your first day.</p></div></div>
+        <div class="panel why"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-headset"/></svg></span><h3 data-i18n="w2.t">Support in Albanian</h3><p data-i18n="w2.d">A real person on WhatsApp or the phone, who knows how a clinic works. We come and train your team.</p></div></div>
+        <div class="panel why"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span><h3 data-i18n="w3.t">Built in a working clinic</h3><p data-i18n="w3.d">VetApp started in an Albanian veterinary clinic and is used there every day. New features come from vets' requests.</p></div></div>
+        <div class="panel why"><div class="card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="w4.t">Your data, safe</h3><p data-i18n="w4.d">Daily backups, secure sign-in, an activity log, and your own installation that no other clinic shares.</p></div></div>
       </div>
+      <h3 class="sub-h" data-i18n="st.title">Up and running in three steps</h3>
+      <ol class="steps">
+        <li class="panel"><div class="card"><span class="num" aria-hidden="true"></span><h3 data-i18n="st1.t">Demo</h3><p data-i18n="st1.d">We show you VetApp in 20 minutes, at your clinic or online.</p></div></li>
+        <li class="panel"><div class="card"><span class="num" aria-hidden="true"></span><h3 data-i18n="st2.t">Setup</h3><p data-i18n="st2.d">We set up your clinic, prices and staff accounts, and import your records.</p></div></li>
+        <li class="panel"><div class="card"><span class="num" aria-hidden="true"></span><h3 data-i18n="st3.t">Go live</h3><p data-i18n="st3.d">Your team gets a training session and starts the next morning. We stay a message away.</p></div></li>
+      </ol>
     </div>
   </section>
 
-  <section id="team" class="alt">
-    <div class="wrap split">
-      <div>
-        <div class="head" style="margin-bottom:0">
-          <span class="pill pill-neutral" data-i18n="r.eyebrow">Made for your team</span>
-          <h2 data-i18n="r.title">Everyone sees what they need, and nothing more.</h2>
-        </div>
-        <ul class="checks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="r.l1">The whole app in Albanian and English, switchable per user.</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="r.l2">Works on the clinic computer, a tablet or a phone.</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="r.l3">An activity log shows who changed what, and when.</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="r.l4">Daily backups, secure sign-in and your data kept in Europe.</span></li>
-        </ul>
-      </div>
-      <div class="panel">
-        <div class="card">
-          <p class="label"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="role.label">Roles</span></p>
-          <div>
-            <div class="role"><div><b data-i18n="role.admin">Administrator</b><span data-i18n="role.admin.d">Users, prices, reports, everything</span></div><span class="pill pill-primary" data-i18n="role.admin.p">Full access</span></div>
-            <div class="role"><div><b data-i18n="role.vet">Veterinarian</b><span data-i18n="role.vet.d">Visits, treatments, records</span></div><span class="pill pill-ok" data-i18n="role.vet.p">Clinical</span></div>
-            <div class="role"><div><b data-i18n="role.rec">Receptionist</b><span data-i18n="role.rec.d">Appointments, clients, invoices</span></div><span class="pill pill-info" data-i18n="role.rec.p">Front desk</span></div>
-          </div>
-          <p class="note" data-i18n="role.note">Fine-grained permissions let you adjust any role, for example who can see profit or manage expenses.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing">
+  <section id="pricing" class="alt">
     <div class="wrap">
       <div class="head">
         <span class="pill pill-neutral" data-i18n="p.eyebrow">Pricing</span>
@@ -364,53 +483,67 @@ footer .brand small{color:var(--nav-muted)}
           <p class="label" data-i18n="p1.t">Clinic</p>
           <div class="amount"><span>€30</span> <small data-i18n="p.month">/ month</small></div>
           <ul class="checks">
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l1">All features, unlimited clients and pets</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l1">Every feature on this page, unlimited clients and pets</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l2">Up to 5 staff accounts</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l3">Hosting, backups and updates</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l4">We move your existing records in for you</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l3">Hosting, daily backups and updates</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l4">Data import, setup and training</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l5">Support on WhatsApp and phone</span></li>
           </ul>
-          <a class="btn btn-primary" href="#contact" data-i18n="cta.demo">Book a demo</a>
+          <a class="btn btn-primary" href="#contact"><span data-i18n="cta.demo">Book a demo</span></a>
         </div></div>
         <div class="panel"><div class="card">
           <p class="label" data-i18n="p2.t">Free trial</p>
           <div class="amount" data-i18n="p2.price">30 days</div>
-          <p class="note" style="font-size:.9375rem" data-i18n="p2.d">Try it with your own team before you pay anything. We set it up and show your staff how it works.</p>
-          <a class="btn btn-outlined" data-wa href="https://wa.me/355693329477" data-i18n="cta.trial">Ask for a trial</a>
+          <p class="note" style="font-size:.9375rem" data-i18n="p2.d">Try it with your own team before you pay anything. No card, nothing to cancel. We set it up and show your staff how it works.</p>
+          <a class="btn btn-outlined" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.trial2">Ask for a trial</span></a>
         </div></div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="alt">
-    <div class="wrap split">
+  <section id="faq">
+    <div class="wrap">
       <div class="head">
-        <span class="pill pill-neutral" data-i18n="c.eyebrow">Contact</span>
-        <h2 data-i18n="c.title">See it with your own clinic in mind.</h2>
-        <p data-i18n="c.lead">A 20 minute demo, in person or online. Tell us how your clinic works and we will show you the parts that matter to you.</p>
+        <span class="pill pill-neutral" data-i18n="q.eyebrow">FAQ</span>
+        <h2 data-i18n="q.title">Questions clinics ask us.</h2>
       </div>
-      <div class="panel">
-        <div class="card">
-          <div class="channels">
-            <a class="channel" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener">
-              <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
-              <div><small>WhatsApp</small><b>+355 69 332 9477</b></div>
-              <svg class="i go" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </a>
-            <a class="channel" href="tel:+355693329477">
-              <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span>
-              <div><small data-i18n="c.phone">Phone</small><b>069 332 9477</b></div>
-              <svg class="i go" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </a>
-            <a class="channel" href="mailto:info@vetapp.al">
-              <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span>
-              <div><small>Email</small><b>info@vetapp.al</b></div>
-              <svg class="i go" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </a>
-          </div>
-        </div>
+      <div class="faq">
+        <details><summary><span data-i18n="q1.q">Do I need to install anything?</span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p data-i18n="q1.a">No. VetApp runs in the browser on any computer, tablet or phone. We host it, back it up and keep it updated.</p></details>
+        <details><summary><span data-i18n="q2.q">Can you move our existing records?</span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p data-i18n="q2.a">Yes. Send us your Excel files, or tell us what you use today, and we import your clients, pets, services, products and suppliers.</p></details>
+        <details><summary><span data-i18n="q3.q">Does the free trial need a card?</span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p data-i18n="q3.a">No. The 30 days are free and there is nothing to cancel. If you keep VetApp, it is €30 a month.</p></details>
+        <details><summary><span data-i18n="q4.q">How do the WhatsApp reminders work?</span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p data-i18n="q4.a">From the follow-ups list or a client's page, one tap opens WhatsApp with the reminder already written and signed with your clinic's name and phone. You check it and press send.</p></details>
+        <details><summary><span data-i18n="q5.q">Can my staff use it in Albanian?</span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p data-i18n="q5.a">Yes. Every screen, PDF and message is in Albanian and English, and each user picks their own language.</p></details>
+        <details><summary><span data-i18n="q6.q">Are the invoices fiscal?</span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p data-i18n="q6.a">Not yet. VetApp invoices are for your records and your clients. Fiscal receipts still come from your fiscal system.</p></details>
+        <details><summary><span data-i18n="q7.q">Who can see our data?</span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></summary><p data-i18n="q7.a">Only your team. Each clinic has its own installation, backed up every day, and permissions decide who sees prices, profit and expenses.</p></details>
       </div>
     </div>
   </section>
+
+  <div class="wrap cta-wrap" id="contact">
+    <div class="cta">
+      <div>
+        <h2 data-i18n="c.title">See it with your own clinic in mind.</h2>
+        <p data-i18n="c.lead">A 20-minute demo, at your clinic or online. Tell us how you work and we show you the parts that matter to you.</p>
+      </div>
+      <div class="channels">
+        <a class="channel main" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <div><small>WhatsApp</small><b>+355 69 332 9477</b></div>
+          <svg class="i go" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </a>
+        <a class="channel" href="tel:+355693329477">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <div><small data-i18n="c.phone">Phone</small><b>069 332 9477</b></div>
+          <svg class="i go" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </a>
+        <a class="channel" href="mailto:info@vetapp.al">
+          <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span>
+          <div><small>Email</small><b>info@vetapp.al</b></div>
+          <svg class="i go" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer>
@@ -422,109 +555,200 @@ footer .brand small{color:var(--nav-muted)}
       </a>
       <nav aria-label="Footer">
         <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#screens" data-i18n="nav.screens">Screens</a>
+        <a href="#why" data-i18n="nav.why">Why VetApp</a>
         <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
     </div>
-    <div class="legal"><span>© 2026 VetApp</span><span data-i18n="foot">Made in Albania, for veterinary clinics.</span></div>
+    <div class="legal"><span>© 2026 VetApp · <a href="mailto:info@vetapp.al">info@vetapp.al</a> · 069 332 9477</span><span data-i18n="foot">Made in Albania, for veterinary clinics.</span></div>
   </div>
 </footer>
 
 <script>
 const SQ = {
-  "brand.sub":"Menaxhimi veterinar",
-  "nav.features":"Veçoritë","nav.screens":"Pamjet","nav.pricing":"Çmimet","nav.contact":"Kontakt",
-  "cta.demo":"Rezervo një demo","cta.see":"Shiko programin","cta.trial":"Kërko një provë",
-  "hero.eyebrow":"Program për klinikat veterinare",
-  "hero.title":"E gjithë klinika juaj, nga vizita e parë deri te fatura e fundit.",
-  "hero.lead":"Klientët, kafshët, takimet, faturat, inventari dhe shpenzimet në një vend, në shqip ose anglisht. Ndërtuar bashkë me një klinikë që e përdor çdo ditë.",
-  "hero.proof":"Në përdorim të përditshëm në një klinikë veterinare në Shqipëri.",
-  "alt.dashboard":"Paneli i VetApp me të dhëna shembull","alt.phone":"Paneli i VetApp në telefon",
-  "alt.calendar":"Kalendari i takimeve në VetApp","alt.pet":"Kartela e një kafshe në VetApp, me vaksinat","alt.invoice":"Një faturë në VetApp, me artikujt dhe pagesën",
-  "facts.label":"Me një shikim",
-  "t1.l":"Gjuha","t1.v":"Shqip dhe anglisht","t1.s":"Secili përdorues zgjedh të vetën",
-  "t2.l":"Pajisjet","t2.v":"Kompjuter, tablet, telefon","t2.s":"Pa asgjë për të instaluar",
-  "t3.l":"Të dhënat tuaja","t3.v":"Kopje rezervë çdo ditë","t3.s":"Të ruajtura në Europë",
-  "t4.l":"Aksesi","t4.v":"Role dhe leje","t4.s":"Secili sheh atë që i duhet",
-  "f.eyebrow":"Çfarë përmban","f.title":"Gjithçka që i duhet recepsionit dhe veterinerëve, pa letra.",
-  "f1.t":"Paneli","f1.d":"Takimet e ditës, vaksinat që po afrojnë, produktet që po mbarojnë dhe faturat e papaguara, në një ekran sapo hapni programin.",
-  "f2.t":"Klientët dhe kafshët","f2.d":"Historia e plotë e çdo kafshe: vizitat, vaksinat, mjekimet, sëmundjet dhe shënimet, e lidhur me pronarin.",
-  "f3.t":"Takimet","f3.d":"Një kalendar për gjithë ekipin, me kujtesa në WhatsApp me një prekje për pronarët dhe ndjekje pas vizitës.",
-  "f4.t":"Faturat dhe pagesat","f4.d":"Ktheni një vizitë në faturë me disa prekje, pranoni pagesa të pjesshme, printoni PDF dhe shihni kush ka ende borxh.",
-  "f5.t":"Inventari dhe furnitorët","f5.d":"Ilaçet dhe produktet me sasitë në gjendje, porositë e blerjes, balancat me furnitorët dhe një paralajmërim para se të mbarojnë.",
-  "f6.t":"Statistika dhe shpenzime","f6.d":"Të ardhurat, fitimi pas shpenzimeve, shërbimet më të shitura dhe ecuria mujore, me eksport CSV për kontabilistin.",
-  "s.eyebrow":"Pamjet","s.title":"Programi i vërtetë, jo një maket.",
-  "s.calendar":"Kalendari","s.pet":"Kartela e kafshës","s.invoice":"Fatura",
-  "s.note":"Pamjet përdorin emra dhe shifra të shpikura.",
-  "d.eyebrow":"Një ditë në klinikë","d.title":"Një kartelë e ndjek kafshën gjatë gjithë vizitës.",
-  "d.lead":"Nga shikimi i parë i ditës deri te fatura, asgjë nuk shkruhet dy herë.","d.today":"Sot",
-  "d1.t":"Hapni ditën","d1.d":"Paneli tregon kush vjen, cilat vaksina janë në afat dhe çfarë po mbaron.",
-  "d2.t":"Pritja","d2.d":"Gjeni klientin ose kafshën për pak sekonda nga kërkimi. Një klient i ri merr më pak se një minutë.",
-  "d3.t":"Regjistroni vizitën","d3.d":"Veterineri shton diagnozën, trajtimin, produktet e përdorura dhe datën e vaksinës së radhës.",
-  "d4.t":"Fatura","d4.d":"Vizita bëhet faturë, inventari përditësohet vetë dhe pronari merr kujtesë më vonë.",
-  "r.eyebrow":"Për ekipin tuaj","r.title":"Secili sheh atë që i duhet, dhe asgjë më shumë.",
-  "r.l1":"I gjithë programi në shqip dhe anglisht, sipas zgjedhjes së secilit përdorues.",
-  "r.l2":"Punon në kompjuterin e klinikës, në tablet ose në telefon.",
-  "r.l3":"Regjistri i aktivitetit tregon kush ndryshoi çfarë dhe kur.",
-  "r.l4":"Kopje rezervë çdo ditë, hyrje e sigurt dhe të dhënat tuaja në Europë.",
-  "role.label":"Rolet",
-  "role.admin":"Administrator","role.admin.d":"Përdoruesit, çmimet, raportet, gjithçka","role.admin.p":"Akses i plotë",
-  "role.vet":"Veteriner","role.vet.d":"Vizitat, trajtimet, kartelat","role.vet.p":"Klinik",
-  "role.rec":"Recepsionist","role.rec.d":"Takimet, klientët, faturat","role.rec.p":"Recepsioni",
-  "role.note":"Lejet e detajuara ju lejojnë të përshtatni çdo rol, për shembull kush sheh fitimin ose menaxhon shpenzimet.",
-  "p.eyebrow":"Çmimet","p.title":"Një tarifë mujore për klinikë. Instalimi dhe trajnimi përfshihen.",
-  "p.month":"/ muaj","p1.t":"Klinika","p1.l1":"Të gjitha veçoritë, klientë dhe kafshë pa limit","p1.l2":"Deri në 5 llogari për stafin",
-  "p1.l3":"Hostimi, kopjet rezervë dhe përditësimet","p1.l4":"Ne i transferojmë të dhënat tuaja ekzistuese",
-  "p2.t":"Provë falas","p2.price":"30 ditë","p2.d":"Provojeni me ekipin tuaj para se të paguani diçka. Ne e konfigurojmë dhe i tregojmë stafit si funksionon.",
-  "c.eyebrow":"Kontakt","c.title":"Shikojeni duke menduar klinikën tuaj.",
-  "c.lead":"Një demo 20 minutëshe, në klinikë ose online. Na tregoni si punon klinika juaj dhe ne ju tregojmë pjesët që ju interesojnë.",
-  "c.phone":"Telefon",
-  "wa.text":"Përshëndetje, do të doja të shihja një demo të VetApp.",
-  "foot":"Bërë në Shqipëri, për klinikat veterinare."
+"nav.features": "Veçoritë",
+"nav.why": "Pse VetApp",
+"nav.pricing": "Çmimet",
+"nav.faq": "Pyetje",
+"brand.sub": "Menaxhimi veterinar",
+"cta.demo": "Rezervo një demo",
+"hero.t1": "Më pak letra.",
+"hero.t2": "Më shumë kohë për kafshët.",
+"cta.trial": "Provojeni falas 30 ditë",
+"cta.features": "Shihni të gjitha veçoritë",
+"hero.k1": "Pa kartelë bankare",
+"hero.k2": "Ne e konfigurojmë dhe transferojmë të dhënat",
+"hero.k3": "Në përdorim çdo ditë në një klinikë shqiptare",
+"hero.eyebrow": "Program për klinikat veterinare në Shqipëri",
+"hero.lead": "VetApp mban në një vend kartelën mjekësore të çdo kafshe, kalendarin e takimeve, kujtesat e vaksinave, faturat dhe inventarin. Ekipi juaj punon nga kompjuteri, tableti ose telefoni, në shqip ose anglisht.",
+"alt.dashboard": "Paneli i VetApp me të dhëna shembull",
+"alt.phone": "Paneli i VetApp në telefon",
+"b1.t": "Asnjë vaksinë e harruar",
+"b1.d": "Çdo dozë në afat në një listë, me kujtesë në WhatsApp me një prekje.",
+"b2.t": "Faturë brenda një minute",
+"b2.d": "Vizita kthehet në faturë dhe inventari përditësohet vetë.",
+"b3.t": "Inventar nën kontroll",
+"b3.d": "Produktet që po mbarojnë dhe lotet që po skadojnë shfaqen para se t'ju kushtojnë.",
+"b4.t": "Dijeni fitimin e vërtetë",
+"b4.d": "Të ardhurat minus koston e produkteve dhe shpenzimet, muaj pas muaji.",
+"g1.m1.t": "Kartela e kafshës",
+"g1.m1.d": "Lloji, raca, mosha, pesha dhe historia e plotë e çdo kafshe, e lidhur me pronarin.",
+"g1.m2.t": "Shënimet e vizitës (SOAP)",
+"g1.m2.d": "Ankesa, ekzaminimi, diagnoza dhe plani, me temperaturën, rrahjet e zemrës dhe grafikun e peshës në kohë.",
+"g1.m3.t": "Vaksinat dhe libreza",
+"g1.m3.d": "Vaksinat dhe antiparazitarët me datën e radhës. Printoni librezën e vaksinave dhe certifikatën e tërbimit në PDF.",
+"g1.m4.t": "Recetat",
+"g1.m4.d": "Shkruani recetën me dozën për kg të llogaritur nga pesha e kafshës, dhe printojeni për pronarin.",
+"g1.m5.t": "Analizat",
+"g1.m5.d": "Regjistroni analizat e gjakut dhe testet e tjera me vlerat e tyre, dhe mbani bashkëngjitur raportin e laboratorit.",
+"g1.m6.t": "Disa kafshë njëherësh",
+"g1.m6.d": "Vaksinoni një bark me këlyshë ose të gjitha kafshët e një pronari me një hap, dhe faturojini bashkë.",
+"g1": "Kartela mjekësore",
+"g2.m1.t": "Paneli",
+"g2.m1.d": "Takimet e sotme, vaksinat në afat sot dhe këtë javë, produktet që po mbarojnë dhe të ardhurat e muajit.",
+"g2.m2.t": "Kalendari i takimeve",
+"g2.m2.d": "Pamje ditore dhe javore për gjithë ekipin, me vizita të përsëritura çdo disa javë.",
+"g2.m3.t": "Ndjekjet dhe WhatsApp",
+"g2.m3.d": "Lista e trajtimeve në afat dhe me vonesë. Një prekje hap WhatsApp me mesazhin të shkruar gati.",
+"g2.m4.t": "Klientët",
+"g2.m4.d": "Gjeni çdo pronar ose kafshë për pak sekonda nga kërkimi, me balancën, vizitat dhe shënimet.",
+"g2": "Recepsioni",
+"g3.m1.t": "Faturat dhe pagesat",
+"g3.m1.d": "Faturoni shërbime dhe produkte, pranoni pagesa të pjesshme, printoni PDF dhe shihni kush ka borxh.",
+"g3.m2.t": "Shpenzimet",
+"g3.m2.d": "Qiraja, pagat, energjia dhe kostot e tjera të klinikës, të ndara në 12 kategori.",
+"g3.m3.t": "Statistikat",
+"g3.m3.d": "Të ardhurat, fitimi dhe marzhi sipas ditës dhe kategorisë, më të shiturat, dhe eksport CSV për kontabilistin.",
+"g3": "Financat",
+"g4.m1.t": "Inventari",
+"g4.m1.d": "Ilaçet dhe produktet me sasinë në gjendje, koston, marzhin dhe pikën e riporositjes për secilin.",
+"g4.m2.t": "Lotet dhe skadencat",
+"g4.m2.d": "Regjistroni lotin dhe datën e skadencës kur vjen malli, shihni çfarë skadon së shpejti dhe nxirreni nga gjendja.",
+"g4.m3.t": "Blerjet dhe furnitorët",
+"g4.m3.d": "Porositë e blerjes, hyrja e mallit në gjendje dhe sa i detyroheni çdo furnitori.",
+"g4.m4.t": "Lista e shërbimeve",
+"g4.m4.d": "Vizitat, operacionet dhe vaksinat tuaja me çmimet, të nisura nga një listë e gatshme.",
+"g4": "Inventari",
+"g5.m1.t": "Përdoruesit dhe lejet",
+"g5.m1.d": "Role për veterinerët dhe recepsionin, dhe kontroll i hollësishëm se kush sheh çmimet, fitimin ose shpenzimet.",
+"g5.m2.t": "Regjistri i aktivitetit",
+"g5.m2.d": "Shihni kush ndryshoi çfarë dhe kur, me gjendjen para dhe pas.",
+"g5.m3.t": "Importi nga Excel",
+"g5.m3.d": "Sillni klientët, kafshët, shërbimet, produktet dhe furnitorët nga një tabelë Excel.",
+"g5.m4.t": "Shqip dhe anglisht",
+"g5.m4.d": "Çdo ekran, PDF dhe mesazh në të dyja gjuhët. Secili përdorues zgjedh të vetën.",
+"g5": "Menaxhimi",
+"f.eyebrow": "Veçoritë",
+"f.title": "Gjithçka që i duhet një klinike, në një program.",
+"f.lead": "Mbi 20 mjete, të ndërtuara bashkë me një klinikë që punon. Ja çfarë merr ekipi juaj që nga dita e parë.",
+"alt.followups": "Lista e ndjekjeve me vaksinat në afat dhe me vonesë",
+"x1.b1": "Dozat me vonesë dhe ato që po afrojnë në një listë, me sa ditë vonesë",
+"x1.b2": "Një prekje shkruan mesazhin në WhatsApp, të nënshkruar me emrin dhe telefonin e klinikës",
+"x1.b3": "Rezervoni vizitën direkt nga lista dhe shihni kë keni thirrur tashmë",
+"x1.p": "Ndjekjet",
+"x1.t": "Çdo vaksinë në kohë, pa fletore.",
+"x1.l": "VetApp llogarit kur i takon çdo kafshe vaksina ose antiparazitari dhe rendit ata që duhen thirrur, më të afërtit në krye.",
+"alt.pet": "Kartela e një kafshe në VetApp, me vaksinat",
+"x2.b1": "Libreza e vaksinave dhe certifikata e tërbimit, të printuara në shqip ose anglisht",
+"x2.b2": "Pesha, temperatura dhe rrahjet e zemrës në grafik nga vizita në vizitë",
+"x2.b3": "Receta me dozën për kg, gati për printim",
+"x2.p": "Kartela mjekësore",
+"x2.t": "E gjithë historia e çdo kafshe, në një faqe.",
+"x2.l": "Vaksinat, trajtimet, shënimet e vizitave, analizat dhe dokumentet qëndrojnë bashkë, që çdo veteriner të vazhdojë aty ku e la tjetri.",
+"alt.invoice": "Një faturë në VetApp, me artikujt dhe pagesën",
+"x3.b1": "Pagesa të pjesshme, dhe sa detyrohet ende çdo klient",
+"x3.b2": "Produktet e shitura dalin vetë nga gjendja",
+"x3.b3": "Gjeni çdo faturë sipas periudhës, klientit, kafshës ose mënyrës së pagesës",
+"x3.p": "Faturat",
+"x3.t": "Nga tavolina e vizitës te fatura e paguar brenda një minute.",
+"x3.l": "Shtoni shërbime dhe produkte, merrni pagesën në dorë ose me kartë, dhe printoni një PDF të pastër me të dhënat e klinikës.",
+"alt.inventory": "Lista e inventarit me sasitë dhe marzhet",
+"x4.b1": "Paralajmërim kur një produkt po mbaron, dhe riporositje me disa klikime",
+"x4.b2": "Lotet dhe skadencat, me listën e atyre që skadojnë së shpejti",
+"x4.b3": "Kosto, çmim dhe marzh për çdo produkt",
+"x4.p": "Inventari",
+"x4.t": "Dijeni çfarë ka në raft, dhe çfarë po skadon.",
+"x4.l": "Gjendja lëviz me çdo shitje dhe çdo furnizim, që shifrat në ekran të përputhen me raftin.",
+"alt.statistics": "Statistikat me të ardhurat sipas ditës dhe kategorisë",
+"x5.b1": "Fitimi neto pas qirasë, pagave dhe kostove të tjera",
+"x5.b2": "Shërbimet dhe produktet më të shitura, dhe çfarë po mbaron",
+"x5.b3": "Eksport CSV për kontabilistin",
+"x5.p": "Statistikat",
+"x5.t": "Shihni sa fiton vërtet klinika.",
+"x5.l": "Të ardhurat, fitimi dhe shpenzimet krah për krah, sipas ditës, muajit ose kategorisë.",
+"x.eyebrow": "Nga afër",
+"x.title": "Ndërtuar për mënyrën si punon vërtet një klinikë.",
+"x.note": "Pamje nga programi i vërtetë, me emra dhe shifra të shpikura.",
+"w1.t": "Ne i transferojmë të dhënat",
+"w1.d": "Na dërgoni skedarët Excel ose listat në letër, dhe ne ngarkojmë klientët, kafshët, shërbimet dhe inventarin para ditës suaj të parë.",
+"w2.t": "Mbështetje në shqip",
+"w2.d": "Një person i vërtetë në WhatsApp ose në telefon, që e njeh punën e klinikës. Vijmë dhe trajnojmë ekipin tuaj.",
+"w3.t": "Ndërtuar në një klinikë që punon",
+"w3.d": "VetApp nisi në një klinikë veterinare në Shqipëri dhe përdoret aty çdo ditë. Veçoritë e reja vijnë nga kërkesat e veterinerëve.",
+"w4.t": "Të dhënat tuaja, të sigurta",
+"w4.d": "Kopje rezervë çdo ditë, hyrje e sigurt, regjistër aktiviteti, dhe instalim më vete që nuk e ndan me asnjë klinikë tjetër.",
+"st1.t": "Demo",
+"st1.d": "Ju tregojmë VetApp për 20 minuta, në klinikë ose online.",
+"st2.t": "Konfigurimi",
+"st2.d": "Konfigurojmë klinikën, çmimet dhe llogaritë e stafit, dhe importojmë të dhënat tuaja.",
+"st3.t": "Nisja",
+"st3.d": "Ekipi juaj merr një trajnim dhe nis punën të nesërmen. Ne mbetemi një mesazh larg.",
+"w.eyebrow": "Pse VetApp",
+"w.title": "Programi është gjysma e punës. Gjysma tjetër jemi ne.",
+"st.title": "Gati për punë në tre hapa",
+"p.eyebrow": "Çmimet",
+"p.title": "Një tarifë mujore për klinikë. Konfigurimi dhe trajnimi përfshihen.",
+"p1.t": "Klinika",
+"p.month": "/ muaj",
+"p1.l1": "Çdo veçori në këtë faqe, klientë dhe kafshë pa limit",
+"p1.l2": "Deri në 5 llogari për stafin",
+"p1.l3": "Hostimi, kopjet rezervë çdo ditë dhe përditësimet",
+"p1.l4": "Importi i të dhënave, konfigurimi dhe trajnimi",
+"p1.l5": "Mbështetje në WhatsApp dhe telefon",
+"p2.t": "Provë falas",
+"p2.price": "30 ditë",
+"p2.d": "Provojeni me ekipin tuaj para se të paguani diçka. Pa kartelë, pa asgjë për të anuluar. Ne e konfigurojmë dhe i tregojmë stafit si funksionon.",
+"cta.trial2": "Kërkoni një provë",
+"q1.q": "A duhet të instaloj diçka?",
+"q1.a": "Jo. VetApp punon në shfletues, në çdo kompjuter, tablet ose telefon. Ne e hostojmë, ruajmë kopjet rezervë dhe e përditësojmë.",
+"q2.q": "A mund t'i transferoni të dhënat që kemi?",
+"q2.a": "Po. Na dërgoni skedarët Excel, ose na tregoni çfarë përdorni sot, dhe ne importojmë klientët, kafshët, shërbimet, produktet dhe furnitorët.",
+"q3.q": "A duhet kartelë bankare për provën?",
+"q3.a": "Jo. 30 ditët janë falas dhe s'ka asgjë për të anuluar. Nëse vazhdoni me VetApp, kushton €30 në muaj.",
+"q4.q": "Si funksionojnë kujtesat në WhatsApp?",
+"q4.a": "Nga lista e ndjekjeve ose faqja e klientit, një prekje hap WhatsApp me kujtesën të shkruar gati, të nënshkruar me emrin dhe telefonin e klinikës. Ju e kontrolloni dhe e dërgoni.",
+"q5.q": "A mund ta përdorë stafi në shqip?",
+"q5.a": "Po. Çdo ekran, PDF dhe mesazh është në shqip dhe anglisht, dhe secili përdorues zgjedh gjuhën e vet.",
+"q6.q": "A janë faturat fiskale?",
+"q6.a": "Jo ende. Faturat e VetApp janë për evidencën tuaj dhe për klientët. Kuponat fiskalë vazhdojnë të dalin nga sistemi juaj fiskal.",
+"q7.q": "Kush mund t'i shohë të dhënat tona?",
+"q7.a": "Vetëm ekipi juaj. Çdo klinikë ka instalimin e vet, me kopje rezervë çdo ditë, dhe lejet vendosin kush sheh çmimet, fitimin dhe shpenzimet.",
+"q.eyebrow": "Pyetje",
+"q.title": "Pyetjet që na bëjnë klinikat.",
+"c.title": "Shikojeni duke menduar klinikën tuaj.",
+"c.lead": "Një demo 20 minutëshe, në klinikë ose online. Na tregoni si punoni dhe ne ju tregojmë pjesët që ju interesojnë.",
+"c.phone": "Telefon",
+"foot": "Bërë në Shqipëri, për klinikat veterinare.",
+"wa.text": "Përshëndetje, do të doja të shihja një demo të VetApp.",
+"wa.trial": "Përshëndetje, do të doja të provoja VetApp falas për 30 ditë."
 };
-const EN = {
-  "alt.calendar":"The VetApp appointment calendar","alt.pet":"A pet record in VetApp, with its vaccinations","alt.invoice":"An invoice in VetApp, with its items and payment",
-  "wa.text":"Hello, I'd like to see a VetApp demo."
-};
+const EN = {"wa.text": "Hello, I'd like to see a VetApp demo.", "wa.trial": "Hello, I'd like to try VetApp free for 30 days."};
 document.querySelectorAll("[data-i18n]").forEach(el=>{EN[el.dataset.i18n]=el.textContent});
 document.querySelectorAll("[data-i18n-alt]").forEach(el=>{EN[el.dataset.i18nAlt]=el.alt});
-document.querySelectorAll("[data-i18n-aria]").forEach(el=>{EN[el.dataset.i18nAria]=el.getAttribute("aria-label")});
 
-let lang="en", tab="calendar";
+let lang="en";
 const dict=()=>lang==="sq"?SQ:EN;
-function showShots(){
-  document.querySelectorAll("img[data-shot]").forEach(img=>{img.src=`img/${lang}-${img.dataset.shot}.webp`});
-  const t=document.getElementById("tour-img"); t.alt=dict()["alt."+tab]||"";
-}
 function setLang(l){
   lang=l; const d=dict();
   document.documentElement.lang=l;
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=d[el.dataset.i18n]; if(v) el.textContent=v});
   document.querySelectorAll("[data-i18n-alt]").forEach(el=>{const v=d[el.dataset.i18nAlt]; if(v) el.alt=v});
-  document.querySelectorAll("[data-i18n-aria]").forEach(el=>{const v=d[el.dataset.i18nAria]; if(v) el.setAttribute("aria-label",v)});
-  document.querySelectorAll("a[data-wa]").forEach(a=>{a.href="https://wa.me/355693329477?text="+encodeURIComponent(d["wa.text"])});
+  document.querySelectorAll("a[data-wa]").forEach(a=>{a.href="https://wa.me/355693329477?text="+encodeURIComponent(d["wa."+(a.dataset.wa||"text")])});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
-  showShots();
+  document.querySelectorAll("img[data-shot]").forEach(img=>{img.src=`img/${l}-${img.dataset.shot}.webp`});
   try{localStorage.setItem("vetapp-site-lang",l)}catch(e){}
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-
-const tabs=[...document.querySelectorAll("[role=tab]")];
-function selectTab(btn,focus){
-  tabs.forEach(b=>{const on=b===btn; b.setAttribute("aria-selected",String(on)); b.tabIndex=on?0:-1});
-  tab=btn.dataset.tab;
-  const img=document.getElementById("tour-img"); img.dataset.shot=tab;
-  document.getElementById("tour-panel").setAttribute("aria-labelledby",btn.id);
-  showShots(); if(focus) btn.focus();
-}
-tabs.forEach((b,i)=>{
-  b.addEventListener("click",()=>selectTab(b));
-  b.addEventListener("keydown",e=>{
-    const k={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!k) return;
-    e.preventDefault(); selectTab(tabs[(i+k+tabs.length)%tabs.length],true);
-  });
-});
 
 let saved=null;
 try{saved=localStorage.getItem("vetapp-site-lang")}catch(e){}
