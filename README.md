@@ -6,6 +6,11 @@ A single static page (`index.html`) in English and Albanian, with no build step.
 The language switch lives in the page script: English text is in the HTML, the
 Albanian strings are in the `SQ` object. Change both when you change copy.
 
+The look follows the app's own theme (react-ui-kit `createAppTheme`): the
+colour tokens at the top of the `<style>` block mirror it. Product shots in
+`img/` are `<lang>-<page>.webp`, taken from the pitch screenshots (fictional
+data only) and swapped with the language.
+
 ## Preview locally
 
 ```bash
@@ -29,5 +34,5 @@ reserved for the app for new clinics; don't point it at this site.
 ## Rules
 
 - No real clinic data or the current clinic's name, in copy or screenshots.
-- Placeholders still to fill: phone, price. The contact address
+- Placeholders still to fill: price. The contact address
   `hello@vetapp.al` relies on Cloudflare Email Routing.
