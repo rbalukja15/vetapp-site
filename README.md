@@ -16,10 +16,16 @@ Then open <http://localhost:8080>.
 
 ## Hosting
 
-Meant for Cloudflare Pages: connect this repo, no build command, output
-directory `/`. `_headers` sets the security headers there.
+Live at <https://vetapp.al> (and `www.vetapp.al`, which redirects there),
+served by Cloudflare Pages: this repo connected, no build command, output
+directory `/`, production branch `main`. Every push to `main` deploys; other
+branches get preview URLs. `_headers` sets the security headers.
+
+DNS for `vetapp.al` is on Cloudflare (registrar: host.al). `app.vetapp.al` is
+reserved for the app for new clinics; don't point it at this site.
 
 ## Rules
 
 - No real clinic data or the current clinic's name, in copy or screenshots.
-- Placeholders still to fill: contact email, phone, price.
+- Placeholders still to fill: phone, price. The contact address
+  `hello@vetapp.al` relies on Cloudflare Email Routing.
