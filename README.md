@@ -19,7 +19,9 @@ Then open <http://localhost:8080>.
 Live at <https://vetapp.al> (and `www.vetapp.al`, which redirects there),
 served by a Cloudflare Worker named `vetapp-site` (static assets, Workers
 Builds connected to this repo, no build command, production branch `main`).
-Every push to `main` deploys. `_headers` sets the security headers.
+Every push to `main` deploys; pull requests get a preview build.
+`wrangler.jsonc` configures the Worker, `.assetsignore` keeps repo files
+(README, config) from being served, and `_headers` sets the security headers.
 
 DNS for `vetapp.al` is on Cloudflare (registrar: host.al). `app.vetapp.al` is
 reserved for the app for new clinics; don't point it at this site.

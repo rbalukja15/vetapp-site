@@ -1,0 +1,17 @@
+// Cloudflare Worker that serves this folder as static assets.
+// Files that must not be public are listed in .assetsignore.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vetapp-site",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  },
+  // vetapp.al is the public address; keep *.workers.dev off.
+  "workers_dev": false,
+  // Required by `wrangler preview`, which builds pull-request previews.
+  "previews": {}
+}
