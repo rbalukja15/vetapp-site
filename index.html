@@ -40,7 +40,7 @@
   --page:#1C1A17; --paper:#262320; --tray:#211F1B; --card:#2A2723; --track:#3A3631;
   --ink:#EDE8DC; --muted:#B8B0A0;
   --line-soft:rgba(237,232,220,.06); --line:rgba(237,232,220,.10); --line-strong:rgba(237,232,220,.16);
-  --primary:#2E9488; --primary-dark:#3F8C82; --on-primary:#06201C; --primary-tint:rgba(46,148,136,.22); --link:#88BBB2;
+  --primary:#27847A; --primary-dark:#2E9488; --on-primary:#FFFFFF; --primary-tint:rgba(46,148,136,.22); --link:#88BBB2;
   --warn:#E0B468; --warn-ink:#EECB92; --ok:#A8C089; --ok-ink:#C2D6A8; --info:#A9C6DE; --info-ink:#C8DCEC;
   --nav:#151411;
   --shadow:none; --shot-shadow:0 24px 48px -24px rgba(0,0,0,.6);
@@ -129,18 +129,19 @@ a:hover .arr{transform:translateX(5px)}
 
 /* Hero */
 .hero{padding:72px 0 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,13fr);gap:48px;align-items:center}
 .hero h1{margin:16px 0 18px;font-size:clamp(2.4rem,5vw,3.9rem)}
 .hero h1 .accent{color:var(--link)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .facts{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:34px}
 .facts b{display:block;font-size:1.6rem;font-weight:600;letter-spacing:-.03em;line-height:1.2}
 .facts span{font-size:.8125rem;color:var(--muted)}
-.stage{position:relative;height:520px}
+.stage{position:relative;height:580px}
 .stage .plate{position:absolute;left:0;right:34px;top:40px;bottom:30px;background:var(--primary);border-radius:20px}
 .stage .frame{position:absolute;left:24px;right:8px;top:16px;padding:6px}
-.stage .phone{position:absolute;right:0;top:220px;width:150px;bottom:auto;background:var(--nav);border-radius:26px;padding:6px;box-shadow:var(--shot-shadow)}
+.stage .phone{position:absolute;right:0;top:240px;width:170px;bottom:auto;background:var(--nav);border-radius:26px;padding:6px;box-shadow:var(--shot-shadow)}
 .stage .phone img{border-radius:21px}
-.float{position:absolute;left:-18px;top:360px;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px -12px rgba(20,18,14,.45);animation:float 5s ease-in-out infinite}
+.float{position:absolute;left:-18px;top:420px;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px -12px rgba(20,18,14,.45);animation:float 5s ease-in-out infinite}
 .float .tick{width:28px;height:28px;border-radius:8px;background:var(--primary-tint);color:var(--link);display:grid;place-items:center}
 .float b{display:block;font-size:.875rem;font-weight:600;line-height:1.25}
 .float small{display:block;font-size:.8125rem;color:var(--muted);line-height:1.25}
@@ -151,9 +152,9 @@ a:hover .arr{transform:translateX(5px)}
 /* Strip */
 .strip{margin-top:72px;background:var(--paper);border-block:1px solid var(--line)}
 .strip .wrap{display:flex;align-items:center;gap:36px;padding-block:22px}
-.strip .count{flex:none;font-size:.875rem;color:var(--muted);line-height:1.25}
-.strip .count b{display:block;font-size:1.375rem;color:var(--link);font-weight:700}
-.strip ul{display:flex;flex:1;justify-content:space-between;gap:20px;list-style:none;margin:0;padding:0;font-weight:600}
+.strip .count{flex:none;display:flex;align-items:baseline;gap:8px;font-size:.875rem;color:var(--muted);line-height:1.25;white-space:nowrap}
+.strip .count b{font-size:1.375rem;color:var(--link);font-weight:700}
+.strip ul{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 20px;list-style:none;margin:0;padding:0;font-weight:600}
 .strip li+li::before{content:"◆";color:var(--primary);font-size:.75rem;margin-right:20px;vertical-align:1px}
 @media (max-width:900px){.strip .wrap{gap:16px;overflow:hidden}.strip ul{justify-content:flex-start;white-space:nowrap;font-size:.875rem;gap:12px}.strip li+li::before{margin-right:12px}.strip li:nth-child(n+5){display:none}}
 
@@ -175,6 +176,8 @@ a:hover .arr{transform:translateX(5px)}
 .c-teal .tag,.c-teal h3{color:#fff}.c-teal p{color:rgba(255,255,255,.92)}
 .c-tray{background:var(--tray);color:var(--ink)}.c-tray .tag{color:var(--warn-ink)}.c-tray p{color:var(--muted)}
 .c-mint{background:var(--teal-tint);color:var(--ink)}.c-mint .tag{color:var(--link)}.c-mint p{color:var(--muted)}
+.c-info{background:color-mix(in srgb,var(--info) 14%,var(--card));color:var(--ink)}.c-info .tag{color:var(--info-ink)}.c-info p{color:var(--muted)}
+.grp.c-info li b::before{background:var(--info)}
 .c-sand{background:var(--warn-tint);color:var(--ink)}.c-sand .tag{color:var(--warn-ink)}.c-sand p{color:var(--muted)}
 .nums{display:flex;gap:28px;margin-top:18px}
 .nums b{display:block;font-size:2.25rem;font-weight:600;letter-spacing:-.04em;line-height:1}
@@ -225,24 +228,24 @@ a:hover .arr{transform:translateX(5px)}
 @media (max-width:760px){.proof-band{grid-template-columns:1fr;padding:32px 24px}}
 
 /* Pricing */
-.prices{display:grid;grid-template-columns:1fr 1fr .9fr;gap:16px}
+.prices{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px}
 @media (max-width:1100px){.prices{grid-template-columns:1fr 1fr}.price.trial{grid-column:1/-1}}
 .price.trial .amount b{font-size:clamp(2.4rem,4vw,3.2rem)}
 .amount small{font-size:1rem;font-weight:600;color:inherit}
 .pro{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.04em;line-height:1.5;vertical-align:2px;background:var(--primary);color:#fff}
 .c-teal .pro{background:#fff;color:var(--primary)}
 .grp .pro{margin-left:-2px;vertical-align:0}
-.price{border-radius:18px;padding:36px;border:1px solid var(--line-soft);display:flex;flex-direction:column}
+.price{border-radius:18px;padding:32px;border:1px solid var(--line-soft);display:flex;flex-direction:column}
 .amount{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .amount b{font-size:clamp(3.5rem,6vw,5rem);font-weight:600;letter-spacing:-.05em;line-height:1}
 .amount span{color:var(--muted)}
 .c-teal .amount span{color:rgba(255,255,255,.9)}
 .price .checks{margin:22px 0 0}
-.price .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:28px}
+.price .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:28px}
 .price .tag{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .c-teal .checks svg.i{color:#fff}
-.btn-light{background:var(--paper);color:var(--ink)}
-.btn-light:hover{background:var(--card)}
+.btn-light{background:#fff;color:#1C1A17}
+.btn-light:hover{background:#F1EFE8}
 .btn-line{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}
 .btn-line:hover{background:rgba(255,255,255,.1)}
 @media (max-width:760px){.prices{grid-template-columns:1fr}.price.trial{grid-column:auto}.price{padding:26px 22px}.price .btn{flex:1}}
@@ -365,7 +368,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
           <a class="btn btn-outlined" href="#features"><span data-i18n="cta.features">See what's included</span></a>
         </div>
         <div class="facts">
-          <div><b>3&nbsp;000&nbsp;L</b><span data-i18n="fact1">per clinic, per month, from</span></div>
+          <div><b>3&nbsp;000&nbsp;L</b><span data-i18n="fact1">a month, Base plan</span></div>
           <div><b data-i18n="fact2.v">30 days</b><span data-i18n="fact2">free, no card</span></div>
           <div><b>AL + EN</b><span data-i18n="fact3">every screen and PDF</span></div>
         </div>
@@ -390,7 +393,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
     <div class="wrap">
       <div class="head-row reveal">
         <div class="head">
-          <span class="pill pill-neutral" data-i18n="f.eyebrow">Everything in one place</span>
+          <span class="pill pill-primary" data-i18n="f.eyebrow">Everything in one place</span>
           <h2 data-i18n="f.title">Every clinic task, covered.</h2>
           <p data-i18n="f.lead">From the first vaccine reminder to the monthly profit report, VetApp handles the daily work so your team spends less time on paper and more time with patients.</p>
         </div>
@@ -424,7 +427,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
   <section id="all">
     <div class="wrap">
       <div class="head reveal">
-        <span class="pill pill-neutral" data-i18n="a.eyebrow">Features</span>
+        <span class="pill pill-primary" data-i18n="a.eyebrow">Features</span>
         <h2 data-i18n="a.title">Everything a clinic needs, in one app.</h2>
         <p data-i18n="a.lead">More than 20 tools, built together with a working clinic. This is what your team gets from the first day. Tools marked Pro come with the Pro plan.</p>
       </div>
@@ -457,7 +460,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
             <li><b><span data-i18n="g3.m3.t">Statistics</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g3.m3.d">Revenue, profit and margin by day and category, best sellers, and CSV export for your accountant.</p></li>
           </ul>
         </article>
-        <article class="grp c-tray">
+        <article class="grp c-info">
           <h3 data-i18n="g4">Stock</h3>
           <ul>
             <li><b data-i18n="g4.m1.t">Inventory</b><p data-i18n="g4.m1.d">Medicines and products with stock levels, cost, margin and a reorder point for each.</p></li>
@@ -486,7 +489,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
         <div class="phone"><img data-shot="phone" src="img/en-phone.webp" width="600" height="1298" alt="" loading="lazy"></div>
       </div>
       <div class="reveal">
-        <span class="pill pill-neutral" data-i18n="w.eyebrow">For your whole team</span>
+        <span class="pill pill-primary" data-i18n="w.eyebrow">For your whole team</span>
         <h2 data-i18n="w.title">An app your staff will actually open.</h2>
         <p class="lead" data-i18n="w.lead">Nothing to install. VetApp runs in the browser on any computer, tablet or phone, and we host it, back it up and keep it updated.</p>
         <ul class="checks">
@@ -503,7 +506,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
     <div class="wrap">
       <div class="head-row reveal">
         <div class="head">
-          <span class="pill pill-neutral" data-i18n="st.eyebrow">Getting started</span>
+          <span class="pill pill-primary" data-i18n="st.eyebrow">Getting started</span>
           <h2 data-i18n="st.title">Up and running in three steps.</h2>
         </div>
         <a class="more" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.demo">Book a demo</span> <span class="arr" aria-hidden="true">→</span></a>
@@ -528,7 +531,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
   <section id="pricing">
     <div class="wrap">
       <div class="head reveal">
-        <span class="pill pill-neutral" data-i18n="p.eyebrow">Pricing</span>
+        <span class="pill pill-primary" data-i18n="p.eyebrow">Pricing</span>
         <h2 data-i18n="p.title">Two plans per clinic. Setup and training included in both.</h2>
       </div>
       <div class="prices reveal">
@@ -565,7 +568,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
           <div class="amount" style="margin-top:12px"><b data-i18n="p2.v">30 days</b></div>
           <p style="margin-top:18px" data-i18n="p2.d">Try every Pro feature with your own team before you pay anything. No card, nothing to cancel. We set it up and show your staff how it works.</p>
           <div class="row">
-            <a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.start">Start your free trial</span> <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.start">Start free trial</span> <span class="arr" aria-hidden="true">→</span></a>
             <a class="btn btn-outlined" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.demo">Book a demo</span></a>
           </div>
         </div>
@@ -578,7 +581,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
   <section id="faq">
     <div class="wrap faq-grid">
       <div class="head reveal" style="margin-bottom:0">
-        <span class="pill pill-neutral" data-i18n="q.eyebrow">FAQ</span>
+        <span class="pill pill-primary" data-i18n="q.eyebrow">FAQ</span>
         <h2 data-i18n="q.title">Questions clinics ask us.</h2>
         <p><span data-i18n="q.more">Something else?</span> <a data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="q.more2">Message us on WhatsApp</span></a><span data-i18n="q.more3"> and a real person answers.</span></p>
       </div>
@@ -604,7 +607,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
         <div class="stack">
           <a class="btn btn-light" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.trial">Try free for 30 days</span></a>
           <a class="btn btn-line" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp +355 69 332 9477</a>
-          <div class="contact"><a href="tel:+355693329477"><span data-i18n="c.phone">Phone</span> 069 332 9477</a><a href="mailto:info@vetapp.al">info@vetapp.al</a></div>
+          <div class="contact"><a href="tel:+355693329477"><span data-i18n="c.phone">Call us:</span> 069 332 9477</a><a href="mailto:info@vetapp.al">info@vetapp.al</a></div>
         </div>
       </div>
     </div>
@@ -640,7 +643,7 @@ const SQ = {
 "hero.t2": "Më shumë kohë për pacientët.",
 "hero.lead": "Kartelat mjekësore, takimet, kujtesat në WhatsApp, faturat dhe inventari në një aplikacion që punon në kompjuter, tablet ose telefon, në shqip ose në anglisht.",
 "cta.features": "Shihni çfarë përfshin",
-"fact1": "për klinikë, në muaj, duke filluar nga",
+"fact1": "në muaj, paketa Bazë",
 "pro": "Pro",
 "lek": "Lekë",
 "fact2.v": "30 ditë",
@@ -776,7 +779,7 @@ const SQ = {
 "p2.t": "Provë falas",
 "p2.v": "30 ditë",
 "p2.d": "Provoni të gjitha funksionet Pro me stafin tuaj pa paguar asgjë. Pa kartë bankare, pa detyrime. Ne e konfigurojmë dhe ia shpjegojmë stafit.",
-"cta.start": "Nisni provën falas",
+"cta.start": "Provoni falas",
 "q1.q": "A duhet të instaloj diçka?",
 "q1.a": "Jo. VetApp hapet nga shfletuesi, në çdo kompjuter, tablet ose telefon. Serverin, kopjet rezervë dhe përditësimet i mbajmë ne.",
 "q2.q": "A mund t'i hidhni të dhënat që kemi tashmë?",
@@ -798,7 +801,7 @@ const SQ = {
 "q.more3": " dhe ju përgjigjet një person real.",
 "c.title": "Gati ta drejtoni klinikën me më pak burokraci?",
 "c.lead": "Nisni 30 ditët falas, ose rezervoni një demo prej 20 minutash dhe ju tregojmë VetApp sipas ditës së punës në klinikën tuaj.",
-"c.phone": "Telefon",
+"c.phone": "Na telefononi:",
 "foot": "Krijuar në Shqipëri, për klinikat veterinare.",
 "wa.text": "Përshëndetje, do të doja të shihja një demo të VetApp.",
 "wa.trial": "Përshëndetje, dua ta provoj VetApp falas për 30 ditë.",
