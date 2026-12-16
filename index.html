@@ -225,7 +225,13 @@ a:hover .arr{transform:translateX(5px)}
 @media (max-width:760px){.proof-band{grid-template-columns:1fr;padding:32px 24px}}
 
 /* Pricing */
-.prices{display:grid;grid-template-columns:7fr 5fr;gap:16px}
+.prices{display:grid;grid-template-columns:1fr 1fr .9fr;gap:16px}
+@media (max-width:1100px){.prices{grid-template-columns:1fr 1fr}.price.trial{grid-column:1/-1}}
+.price.trial .amount b{font-size:clamp(2.4rem,4vw,3.2rem)}
+.amount small{font-size:1rem;font-weight:600;color:inherit}
+.pro{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.04em;line-height:1.5;vertical-align:2px;background:var(--primary);color:#fff}
+.c-teal .pro{background:#fff;color:var(--primary)}
+.grp .pro{margin-left:-2px;vertical-align:0}
 .price{border-radius:18px;padding:36px;border:1px solid var(--line-soft);display:flex;flex-direction:column}
 .amount{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .amount b{font-size:clamp(3.5rem,6vw,5rem);font-weight:600;letter-spacing:-.05em;line-height:1}
@@ -239,7 +245,7 @@ a:hover .arr{transform:translateX(5px)}
 .btn-light:hover{background:var(--card)}
 .btn-line{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}
 .btn-line:hover{background:rgba(255,255,255,.1)}
-@media (max-width:760px){.prices{grid-template-columns:1fr}.price{padding:26px 22px}.price .btn{flex:1}}
+@media (max-width:760px){.prices{grid-template-columns:1fr}.price.trial{grid-column:auto}.price{padding:26px 22px}.price .btn{flex:1}}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:4fr 8fr;gap:56px;align-items:start}
@@ -359,7 +365,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
           <a class="btn btn-outlined" href="#features"><span data-i18n="cta.features">See what's included</span></a>
         </div>
         <div class="facts">
-          <div><b>€30</b><span data-i18n="fact1">per clinic, per month</span></div>
+          <div><b>3&nbsp;000&nbsp;L</b><span data-i18n="fact1">per clinic, per month, from</span></div>
           <div><b data-i18n="fact2.v">30 days</b><span data-i18n="fact2">free, no card</span></div>
           <div><b>AL + EN</b><span data-i18n="fact3">every screen and PDF</span></div>
         </div>
@@ -409,7 +415,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
         </article>
         <article class="c-tray">
           <div class="shot"><img data-shot="statistics" src="img/en-statistics.webp" width="1400" height="1067" alt="Statistics with revenue by day and by category" data-i18n-alt="alt.statistics" loading="lazy"></div>
-          <div><span class="tag" data-i18n="k5.tag">Statistics</span><h3 data-i18n="k5.t">Know your real profit</h3><p data-i18n="k5.d">Revenue minus product cost and expenses, by day, month or category. CSV export for your accountant.</p></div>
+          <div><span class="tag" data-i18n="k5.tag">Statistics</span><span class="pro" data-i18n="pro">Pro</span><h3 data-i18n="k5.t">Know your real profit</h3><p data-i18n="k5.d">Revenue minus product cost and expenses, by day, month or category. CSV export for your accountant.</p></div>
         </article>
       </div>
     </div>
@@ -420,17 +426,17 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
       <div class="head reveal">
         <span class="pill pill-neutral" data-i18n="a.eyebrow">Features</span>
         <h2 data-i18n="a.title">Everything a clinic needs, in one app.</h2>
-        <p data-i18n="a.lead">More than 20 tools, built together with a working clinic. This is what your team gets from the first day.</p>
+        <p data-i18n="a.lead">More than 20 tools, built together with a working clinic. This is what your team gets from the first day. Tools marked Pro come with the Pro plan.</p>
       </div>
       <div class="groups reveal">
         <article class="grp g-wide c-tray">
           <h3 data-i18n="g1">Medical records</h3>
           <ul>
             <li><b data-i18n="g1.m1.t">Pet record</b><p data-i18n="g1.m1.d">Species, breed, age, weight and the full history of every animal, linked to its owner.</p></li>
-            <li><b data-i18n="g1.m2.t">Visit notes (SOAP)</b><p data-i18n="g1.m2.d">Complaint, exam, diagnosis and plan, with temperature, heart rate and a weight chart over time.</p></li>
+            <li><b><span data-i18n="g1.m2.t">Visit notes (SOAP)</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g1.m2.d">Complaint, exam, diagnosis and plan, with temperature, heart rate and a weight chart over time.</p></li>
             <li><b data-i18n="g1.m3.t">Vaccines and booklet</b><p data-i18n="g1.m3.d">Vaccinations and antiparasitics with their next due date. Print the vaccine booklet and rabies certificate as PDF.</p></li>
-            <li><b data-i18n="g1.m4.t">Prescriptions</b><p data-i18n="g1.m4.d">The dose per kg is worked out from the pet's weight, and the prescription prints ready for the owner.</p></li>
-            <li><b data-i18n="g1.m5.t">Lab results</b><p data-i18n="g1.m5.d">Record blood work and other tests with their values, and keep the lab's report attached.</p></li>
+            <li><b><span data-i18n="g1.m4.t">Prescriptions</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g1.m4.d">The dose per kg is worked out from the pet's weight, and the prescription prints ready for the owner.</p></li>
+            <li><b><span data-i18n="g1.m5.t">Lab results</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g1.m5.d">Record blood work and other tests with their values, and keep the lab's report attached.</p></li>
             <li><b data-i18n="g1.m6.t">Several pets at once</b><p data-i18n="g1.m6.d">Vaccinate a litter or all of an owner's animals in one step, with a single invoice.</p></li>
           </ul>
         </article>
@@ -447,15 +453,15 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
           <h3 data-i18n="g3">Money</h3>
           <ul>
             <li><b data-i18n="g3.m1.t">Invoices and payments</b><p data-i18n="g3.m1.d">Invoice services and products, take partial payments, print a PDF and see who still owes.</p></li>
-            <li><b data-i18n="g3.m2.t">Expenses</b><p data-i18n="g3.m2.d">Rent, salaries, utilities and the clinic's other costs, sorted into 12 categories.</p></li>
-            <li><b data-i18n="g3.m3.t">Statistics</b><p data-i18n="g3.m3.d">Revenue, profit and margin by day and category, best sellers, and CSV export for your accountant.</p></li>
+            <li><b><span data-i18n="g3.m2.t">Expenses</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g3.m2.d">Rent, salaries, utilities and the clinic's other costs, sorted into 12 categories.</p></li>
+            <li><b><span data-i18n="g3.m3.t">Statistics</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g3.m3.d">Revenue, profit and margin by day and category, best sellers, and CSV export for your accountant.</p></li>
           </ul>
         </article>
         <article class="grp c-tray">
           <h3 data-i18n="g4">Stock</h3>
           <ul>
             <li><b data-i18n="g4.m1.t">Inventory</b><p data-i18n="g4.m1.d">Medicines and products with stock levels, cost, margin and a reorder point for each.</p></li>
-            <li><b data-i18n="g4.m2.t">Lots and expiry dates</b><p data-i18n="g4.m2.d">Record the lot and expiry date on delivery, see what expires soon and take it off the shelf.</p></li>
+            <li><b><span data-i18n="g4.m2.t">Lots and expiry dates</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g4.m2.d">Record the lot and expiry date on delivery, see what expires soon and take it off the shelf.</p></li>
             <li><b data-i18n="g4.m3.t">Purchases and suppliers</b><p data-i18n="g4.m3.d">Purchase orders, deliveries into stock and what you owe each supplier.</p></li>
             <li><b data-i18n="g4.m4.t">Services price list</b><p data-i18n="g4.m4.d">Your consultations, surgeries and vaccines with their prices, started from a ready-made list.</p></li>
           </ul>
@@ -523,29 +529,48 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
     <div class="wrap">
       <div class="head reveal">
         <span class="pill pill-neutral" data-i18n="p.eyebrow">Pricing</span>
-        <h2 data-i18n="p.title">One monthly fee per clinic. Setup and training included.</h2>
+        <h2 data-i18n="p.title">Two plans per clinic. Setup and training included in both.</h2>
       </div>
       <div class="prices reveal">
         <div class="price c-tray">
-          <div class="amount"><b>€30</b><span data-i18n="p.per">per clinic, per month</span></div>
+          <span class="tag" data-i18n="pb.t">Base</span>
+          <div class="amount" style="margin-top:12px"><b>3&nbsp;000</b><small data-i18n="lek">Lek</small><span data-i18n="p.per">per clinic, per month</span></div>
           <ul class="checks">
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l1">Every feature, unlimited clients and pets</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l2">Up to 5 staff accounts</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pb.l1">Every tool not marked Pro, unlimited clients and pets</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pb.l2">Up to 3 staff accounts</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l3">Hosting, daily backups and updates</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l4">Data import, setup and training</span></li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l5">Support on WhatsApp and phone</span></li>
           </ul>
           <div class="row">
-            <a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.trial">Try free for 30 days</span></a>
-            <a class="btn btn-outlined" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.demo">Book a demo</span></a>
+            <a class="btn btn-outlined" data-wa="base" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.base">Choose Base</span></a>
           </div>
         </div>
         <div class="price c-teal">
+          <span class="tag" data-i18n="pp.t">Pro</span>
+          <div class="amount" style="margin-top:12px"><b>4&nbsp;000</b><small data-i18n="lek">Lek</small><span data-i18n="p.per">per clinic, per month</span></div>
+          <ul class="checks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l1">Everything in Base</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l2">Visit notes, prescriptions and lab results</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l3">Statistics, profit and expenses</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l4">Lots and expiry dates</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l5">Unlimited staff accounts and priority support</span></li>
+          </ul>
+          <div class="row">
+            <a class="btn btn-light" data-wa="pro" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.pro">Choose Pro</span></a>
+          </div>
+        </div>
+        <div class="price trial c-mint">
           <span class="tag" data-i18n="p2.t">Free trial</span>
           <div class="amount" style="margin-top:12px"><b data-i18n="p2.v">30 days</b></div>
-          <p style="margin-top:18px" data-i18n="p2.d">Try it with your own team before you pay anything. No card, nothing to cancel. We set it up and show your staff how it works.</p>
-          <div class="row"><a class="btn btn-light" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.start">Start your free trial</span> <span class="arr" aria-hidden="true">→</span></a></div>
+          <p style="margin-top:18px" data-i18n="p2.d">Try every Pro feature with your own team before you pay anything. No card, nothing to cancel. We set it up and show your staff how it works.</p>
+          <div class="row">
+            <a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.start">Start your free trial</span> <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-outlined" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.demo">Book a demo</span></a>
+          </div>
         </div>
+      </div>
+    </div>
       </div>
     </div>
   </section>
@@ -560,7 +585,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
       <div class="faq reveal">
           <details open><summary><span data-i18n="q1.q">Do I need to install anything?</span></summary><p data-i18n="q1.a">No. VetApp runs in the browser on any computer, tablet or phone. We host it, back it up and keep it updated.</p></details>
           <details><summary><span data-i18n="q2.q">Can you move our existing records?</span></summary><p data-i18n="q2.a">Yes. Send us your Excel files, or tell us what you use today, and we import your clients, pets, services, products and suppliers.</p></details>
-          <details><summary><span data-i18n="q3.q">Does the free trial need a card?</span></summary><p data-i18n="q3.a">No. The 30 days are free and there is nothing to cancel. If you keep VetApp, it is €30 a month.</p></details>
+          <details><summary><span data-i18n="q3.q">Does the free trial need a card?</span></summary><p data-i18n="q3.a">No. The 30 days are free and there is nothing to cancel. If you keep VetApp, it is 3,000 Lek a month for Base or 4,000 Lek for Pro.</p></details>
           <details><summary><span data-i18n="q4.q">How do the WhatsApp reminders work?</span></summary><p data-i18n="q4.a">From the follow-ups list or a client's page, one tap opens WhatsApp with the reminder already written and signed with your clinic's name and phone. You check it and press send.</p></details>
           <details><summary><span data-i18n="q5.q">Can my staff use it in Albanian?</span></summary><p data-i18n="q5.a">Yes. Every screen, PDF and message is in Albanian and English, and each user picks their own language.</p></details>
           <details><summary><span data-i18n="q6.q">Are the invoices fiscal?</span></summary><p data-i18n="q6.a">Not yet. VetApp invoices are for your records and your clients. Fiscal receipts still come from your fiscal system.</p></details>
@@ -615,7 +640,9 @@ const SQ = {
 "hero.t2": "Më shumë kohë për pacientët.",
 "hero.lead": "Kartelat mjekësore, takimet, kujtesat në WhatsApp, faturat dhe inventari në një aplikacion që punon në kompjuter, tablet ose telefon, në shqip ose në anglisht.",
 "cta.features": "Shihni çfarë përfshin",
-"fact1": "për klinikë, në muaj",
+"fact1": "për klinikë, në muaj, duke filluar nga",
+"pro": "Pro",
+"lek": "Lekë",
 "fact2.v": "30 ditë",
 "fact2": "falas, pa kartë bankare",
 "fact3": "çdo ekran dhe PDF",
@@ -708,7 +735,7 @@ const SQ = {
 "g5": "Administrimi",
 "a.eyebrow": "Funksionet",
 "a.title": "Gjithçka që i duhet klinikës, në një aplikacion.",
-"a.lead": "Mbi 20 funksione, të ndërtuara krah për krah me një klinikë veterinare. Ja çfarë merr stafi juaj që ditën e parë.",
+"a.lead": "Mbi 20 funksione, të ndërtuara krah për krah me një klinikë veterinare. Ja çfarë merr stafi juaj që ditën e parë. Funksionet me shenjën Pro vijnë me paketën Pro.",
 "w.eyebrow": "Për gjithë stafin",
 "w.title": "Një aplikacion që stafi e përdor me qejf.",
 "w.lead": "Pa asgjë për të instaluar. VetApp hapet nga shfletuesi në çdo kompjuter, tablet ose telefon, ndërsa serverin, kopjet rezervë dhe përditësimet i mbajmë ne.",
@@ -730,23 +757,32 @@ const SQ = {
 "cta.demo": "Rezervoni një demo",
 "proof": "VetApp lindi brenda një klinike veterinare në Shqipëri dhe përdoret aty çdo ditë. Funksionet e reja vijnë nga ajo që kërkojnë veterinerët.",
 "p.eyebrow": "Çmimi",
-"p.title": "Një pagesë mujore për klinikë. Instalimi dhe trajnimi falas.",
+"p.title": "Dy paketa për klinikë. Instalimi dhe trajnimi falas në të dyja.",
 "p.per": "për klinikë, në muaj",
-"p1.l1": "Të gjitha funksionet, pa limit klientësh dhe kafshësh",
-"p1.l2": "Deri në 5 llogari për stafin",
+"pb.t": "Bazë",
+"pb.l1": "Çdo funksion pa shenjën Pro, pa limit klientësh dhe kafshësh",
+"pb.l2": "Deri në 3 llogari për stafin",
+"pp.t": "Pro",
+"pp.l1": "Gjithçka që ka paketa Bazë",
+"pp.l2": "Vizitat, recetat dhe analizat",
+"pp.l3": "Statistikat, fitimi dhe shpenzimet",
+"pp.l4": "Lotet dhe afatet e skadimit",
+"pp.l5": "Llogari pa limit për stafin dhe asistencë me përparësi",
+"cta.base": "Zgjidhni Bazë",
+"cta.pro": "Zgjidhni Pro",
 "p1.l3": "Serveri, kopjet rezervë ditore dhe përditësimet",
 "p1.l4": "Hedhja e të dhënave, konfigurimi dhe trajnimi",
 "p1.l5": "Asistencë në WhatsApp dhe në telefon",
 "p2.t": "Provë falas",
 "p2.v": "30 ditë",
-"p2.d": "Provojeni me stafin tuaj pa paguar asgjë. Pa kartë bankare, pa detyrime. Ne e konfigurojmë dhe ia shpjegojmë stafit.",
+"p2.d": "Provoni të gjitha funksionet Pro me stafin tuaj pa paguar asgjë. Pa kartë bankare, pa detyrime. Ne e konfigurojmë dhe ia shpjegojmë stafit.",
 "cta.start": "Nisni provën falas",
 "q1.q": "A duhet të instaloj diçka?",
 "q1.a": "Jo. VetApp hapet nga shfletuesi, në çdo kompjuter, tablet ose telefon. Serverin, kopjet rezervë dhe përditësimet i mbajmë ne.",
 "q2.q": "A mund t'i hidhni të dhënat që kemi tashmë?",
 "q2.a": "Po. Na dërgoni skedarët Excel, ose na tregoni çfarë përdorni sot, dhe ne hedhim klientët, kafshët, shërbimet, produktet dhe furnitorët.",
 "q3.q": "A duhet kartë bankare për provën?",
-"q3.a": "Jo. 30 ditët janë falas dhe pa asnjë detyrim. Nëse vendosni të vazhdoni, kushton €30 në muaj.",
+"q3.a": "Jo. 30 ditët janë falas dhe pa asnjë detyrim. Nëse vendosni të vazhdoni, kushton 3 000 lekë në muaj për Bazë ose 4 000 lekë për Pro.",
 "q4.q": "Si funksionojnë kujtesat në WhatsApp?",
 "q4.a": "Nga lista e ndjekjeve ose nga faqja e klientit, një klik hap WhatsApp me mesazhin gati, me emrin dhe numrin e klinikës. Ju e lexoni dhe e dërgoni.",
 "q5.q": "A e ka stafi në shqip?",
@@ -765,9 +801,11 @@ const SQ = {
 "c.phone": "Telefon",
 "foot": "Krijuar në Shqipëri, për klinikat veterinare.",
 "wa.text": "Përshëndetje, do të doja të shihja një demo të VetApp.",
-"wa.trial": "Përshëndetje, dua ta provoj VetApp falas për 30 ditë."
+"wa.trial": "Përshëndetje, dua ta provoj VetApp falas për 30 ditë.",
+"wa.base": "Përshëndetje, më intereson paketa Bazë e VetApp.",
+"wa.pro": "Përshëndetje, më intereson paketa Pro e VetApp."
 };
-const EN = {"wa.text": "Hello, I'd like to see a VetApp demo.", "wa.trial": "Hello, I'd like to try VetApp free for 30 days."};
+const EN = {"wa.text": "Hello, I'd like to see a VetApp demo.", "wa.trial": "Hello, I'd like to try VetApp free for 30 days.", "wa.base": "Hello, I'm interested in the VetApp Base plan.", "wa.pro": "Hello, I'm interested in the VetApp Pro plan."};
 document.querySelectorAll("[data-i18n]").forEach(el=>{EN[el.dataset.i18n]=el.textContent});
 document.querySelectorAll("[data-i18n-alt]").forEach(el=>{EN[el.dataset.i18nAlt]=el.alt});
 document.querySelectorAll("[data-i18n-aria]").forEach(el=>{EN[el.dataset.i18nAria]=el.getAttribute("aria-label")});
