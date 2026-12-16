@@ -1,23 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="sq">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="VetApp is software for veterinary clinics in Albania: pet records, visit notes, vaccine reminders on WhatsApp, appointments, invoices, stock with expiry dates and profit, in Albanian and English.">
+<meta name="description" content="VetApp është aplikacioni për klinikat veterinare në Shqipëri: kartela e kafshëve, vizitat, kujtesat e vaksinave në WhatsApp, takimet, faturat, inventari me afate skadimi dhe fitimi, në shqip dhe në anglisht.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>VetApp for Clinics</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>VetApp, aplikacioni për klinikat veterinare</title>
 <link rel="canonical" href="https://vetapp.al/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vetapp.al/">
-<meta property="og:title" content="VetApp for Clinics">
-<meta property="og:description" content="Pet records, vaccine reminders, invoices, stock and profit in one app for veterinary clinics. Free 30-day trial, setup and data import included.">
-<meta property="og:image" content="https://vetapp.al/img/en-dashboard.webp">
+<meta property="og:title" content="VetApp, aplikacioni për klinikat veterinare">
+<meta property="og:description" content="Kartelat, kujtesat e vaksinave, faturat, inventari dhe fitimi në një aplikacion për klinikat veterinare. 30 ditë falas, instalimi dhe hedhja e të dhënave të përfshira.">
+<meta property="og:locale" content="sq_AL">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://vetapp.al/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="theme-color" content="#EFEEE7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1A17" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Mona Sans (SIL OFL, fonts/OFL.txt), served from this site: one variable file per subset. */
+@font-face{font-family:"Mona Sans";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/mona-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Mona Sans";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/mona-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /*
   Colours, radii and type come from the app's own theme (react-ui-kit
   createAppTheme): warm paper surfaces, teal primary, one sans-serif family,
@@ -26,7 +34,7 @@
 */
 :root{
   --page:#EFEEE7; --paper:#FBFAF6; --tray:#F6F5EF; --card:#FFFFFF; --track:#EDEBE3;
-  --ink:#2A2722; --muted:#6F6A5C;
+  --ink:#2A2722; --muted:#645F52;
   --line-soft:rgba(40,38,31,.06); --line:rgba(40,38,31,.10); --line-strong:rgba(40,38,31,.14);
   --primary:#0F766E; --primary-dark:#115E59; --on-primary:#FFFFFF; --primary-tint:rgba(15,118,110,.12); --link:#0F766E;
   --warn:#B0792E; --warn-ink:#7A5219; --ok:#5F7544; --ok-ink:#4E5E34; --info:#4A6E8C; --info-ink:#3C5870;
@@ -299,6 +307,28 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
   .reveal>*{animation:reveal linear backwards;animation-timeline:view();animation-range:entry 0% entry 35%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Review fixes (2026-12-16) */
+.skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 14px;border-radius:10px;background:var(--primary);color:#fff;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.hero .lead{font-size:1.125rem;line-height:1.55;max-width:34em}
+.hint{margin-top:12px;font-size:.875rem;color:var(--muted)}
+.hint a,.terms a{color:var(--link);font-weight:600;text-decoration:none;display:inline-block;padding:6px 0}
+.terms{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:18px;font-size:.9375rem;color:var(--muted)}
+.terms .i{width:18px;height:18px;color:var(--primary)}
+.btn .i{width:18px;height:18px;flex:none}
+.trial-note{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:.75rem;font-weight:600}
+.bento .aside{opacity:1;color:var(--muted);font-size:.875rem}
+.c-teal :focus-visible,.c-deep :focus-visible,.cta :focus-visible{outline-color:#fff}
+.hero .pill{white-space:normal}
+.seg button{min-height:44px;min-width:44px}
+.menu-btn{width:44px;height:44px}
+.foot a,.contact a{display:inline-flex;align-items:center;min-height:44px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:900px) and (min-width:761px){.bar .cta-top{display:inline-flex}}
+@media (max-width:760px){.dock{transform:translateY(110%);transition:transform var(--dur-base) var(--ease-settle)}.dock.show{transform:none}}
+.facts b span{display:inline;font-size:.6em;font-weight:600;color:inherit;letter-spacing:0}
+.price .trial-note{align-self:flex-start;margin:8px 0 0}
 </style>
 </head>
 <body id="top">
@@ -338,57 +368,59 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
   <symbol id="i-tick" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
 </svg>
 
+<a class="skip" href="#main" data-i18n="skip">Kalo te përmbajtja</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="VetApp">
+    <a class="brand" href="#top">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-brand"/></svg>
-      <span><b>VetApp</b><small data-i18n="brand.sub">Veterinary Management</small></span>
+      <span><b>VetApp</b><small data-i18n="brand.sub">Menaxhimi i klinikës veterinare</small></span>
     </a>
-    <nav class="links" id="nav" aria-label="Sections">
-      <a href="#features" data-i18n="nav.features">Features</a>
-      <a href="#why" data-i18n="nav.why">Why VetApp</a>
-      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <nav class="links" id="nav" aria-label="Seksionet" data-i18n-aria="aria.nav">
+      <a href="#features" data-i18n="nav.features">Funksionet</a>
+      <a href="#why" data-i18n="nav.why">Pse VetApp</a>
+      <a href="#pricing" data-i18n="nav.pricing">Çmimi</a>
+      <a href="#faq" data-i18n="nav.faq">Pyetje</a>
     </nav>
-    <div class="seg lang" role="group" aria-label="Language">
-      <button type="button" data-lang="sq" aria-pressed="false">AL</button>
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <div class="seg lang" role="group" aria-label="Gjuha" data-i18n-aria="aria.lang">
+      <button type="button" data-lang="sq" aria-pressed="true" aria-label="Shqip" lang="sq">AL</button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English" lang="en">EN</button>
     </div>
-    <a class="btn btn-primary btn-sm cta-top" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.trial">Try free for 30 days</span></a>
-    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i18n-aria="menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="btn btn-primary btn-sm cta-top" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.trial">Provojeni falas për 30 ditë</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menuja" data-i18n-aria="menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="pill pill-primary" data-i18n="hero.eyebrow">Software for veterinary clinics in Albania</span>
-        <h1><span data-i18n="hero.t1">Less paperwork.</span><br><span class="accent" data-i18n="hero.t2">More time for the animals.</span></h1>
-        <p class="lead" data-i18n="hero.lead">Medical records, appointments, WhatsApp reminders, invoices and stock in one app that works on a computer, tablet or phone, in Albanian or English.</p>
+        <span class="pill pill-primary" data-i18n="hero.eyebrow">Aplikacioni për klinikat veterinare në Shqipëri</span>
+        <h1><span data-i18n="hero.t1">Më pak burokraci.</span><br><span class="accent" data-i18n="hero.t2">Më shumë kohë për pacientët.</span></h1>
+        <p class="lead" data-i18n="hero.lead">Kartelat mjekësore, takimet, kujtesat në WhatsApp, faturat dhe inventari në një aplikacion që punon në kompjuter, tablet ose telefon, në shqip ose në anglisht.</p>
         <div class="actions">
-          <a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.trial">Try free for 30 days</span> <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn-outlined" href="#features"><span data-i18n="cta.features">See what's included</span></a>
+          <a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.trial">Provojeni falas për 30 ditë</span> <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-outlined" href="#features"><span data-i18n="cta.features">Shihni çfarë përfshin</span></a>
         </div>
+        <p class="hint"><span data-i18n="hero.hint">Hapet një bisedë në WhatsApp me ne. Ose telefononi</span> <a href="tel:+355693329477">069 332 9477</a></p>
         <div class="facts">
-          <div><b>3&nbsp;000&nbsp;L</b><span data-i18n="fact1">a month, Base plan</span></div>
-          <div><b data-i18n="fact2.v">30 days</b><span data-i18n="fact2">free, no card</span></div>
-          <div><b>AL + EN</b><span data-i18n="fact3">every screen and PDF</span></div>
+          <div><b>3&nbsp;000 <span data-i18n="lek">Lekë</span></b><span data-i18n="fact1">në muaj, paketa Bazë</span></div>
+          <div><b data-i18n="fact2.v">30 ditë</b><span data-i18n="fact2">falas, pa kartë bankare</span></div>
+          <div><b>AL + EN</b><span data-i18n="fact3">çdo ekran dhe PDF</span></div>
         </div>
       </div>
       <div class="stage">
         <div class="plate" aria-hidden="true"></div>
-        <div class="frame"><img data-shot="dashboard" src="img/en-dashboard.webp" width="1800" height="1125" alt="The VetApp dashboard with sample data" data-i18n-alt="alt.dashboard" fetchpriority="high"></div>
-        <div class="phone"><img data-shot="phone" src="img/en-phone.webp" width="600" height="1298" alt="The VetApp dashboard on a phone" data-i18n-alt="alt.phone" loading="lazy"></div>
-        <div class="float" aria-hidden="true"><span class="tick"><svg class="i" aria-hidden="true"><use href="#i-tick"/></svg></span><span><b data-i18n="float.t">WhatsApp reminder ready</b><small data-i18n="float.d">One tap to send</small></span></div>
+        <div class="frame"><img data-shot="dashboard" src="img/sq-dashboard.webp" width="1800" height="1125" alt="Paneli kryesor i VetApp me të dhëna shembull" data-i18n-alt="alt.dashboard" fetchpriority="high"></div>
+        <div class="phone"><img data-shot="phone" src="img/sq-phone.webp" width="600" height="1298" alt="Paneli kryesor i VetApp në telefon" data-i18n-alt="alt.phone" loading="lazy"></div>
+        <div class="float" aria-hidden="true"><span class="tick"><svg class="i" aria-hidden="true"><use href="#i-tick"/></svg></span><span><b data-i18n="float.t">Kujtesa në WhatsApp gati</b><small data-i18n="float.d">Një klik për ta dërguar</small></span></div>
       </div>
     </div>
   </div>
 
   <div class="strip">
     <div class="wrap">
-      <div class="count"><b data-i18n="strip.n">20+ tools</b><span data-i18n="strip.l">in one app</span></div>
-      <ul><li><span data-i18n="strip1">Pet records</span></li><li><span data-i18n="strip2">Vaccines</span></li><li><span data-i18n="strip3">Appointments</span></li><li><span data-i18n="strip4">Invoices</span></li><li><span data-i18n="strip5">Inventory</span></li><li><span data-i18n="strip6">Statistics</span></li></ul>
+      <div class="count"><b data-i18n="strip.n">20+ funksione</b><span data-i18n="strip.l">në një aplikacion</span></div>
+      <ul><li><span data-i18n="strip1">Kartelat</span></li><li><span data-i18n="strip2">Vaksinat</span></li><li><span data-i18n="strip3">Takimet</span></li><li><span data-i18n="strip4">Faturat</span></li><li><span data-i18n="strip5">Inventari</span></li><li><span data-i18n="strip6">Statistikat</span></li></ul>
     </div>
   </div>
 
@@ -396,32 +428,32 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
     <div class="wrap">
       <div class="head-row reveal">
         <div class="head">
-          <span class="pill pill-primary" data-i18n="f.eyebrow">Everything in one place</span>
-          <h2 data-i18n="f.title">Every clinic task, covered.</h2>
-          <p data-i18n="f.lead">From the first vaccine reminder to the monthly profit report, VetApp handles the daily work so your team spends less time on paper and more time with patients.</p>
+          <span class="pill pill-primary" data-i18n="f.eyebrow">Gjithçka në një vend</span>
+          <h2 data-i18n="f.title">Çdo punë e klinikës, e mbuluar.</h2>
+          <p data-i18n="f.lead">Nga kujtesa e parë për vaksinën te raporti mujor i fitimit, VetApp merret me punën e përditshme, që stafi të harxhojë më pak kohë me letra dhe më shumë me pacientët.</p>
         </div>
-        <a class="more" href="#all"><span data-i18n="f.more">All 20+ features</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="more" href="#all"><span data-i18n="f.more">Të gjitha funksionet</span> <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div class="bento reveal">
         <article class="wide c-teal">
-          <div class="shot"><img data-shot="followups" src="img/en-followups.webp" width="1400" height="1067" alt="The follow-ups list with vaccines due and overdue" data-i18n-alt="alt.followups" loading="lazy"></div>
-          <div><span class="tag" data-i18n="k1.tag">Follow-ups</span><h3 data-i18n="k1.t">No vaccine forgotten</h3><p data-i18n="k1.d">Every pet that needs a call, soonest first, with how many days it is overdue. One tap opens WhatsApp with the reminder already written and signed with your clinic's name.</p><div class="nums"><div><b data-i18n="k1.n1">1 tap</b><span data-i18n="k1.n1d">to open the reminder</span></div><div><b>0</b><span data-i18n="k1.n2d">paper notebooks</span></div></div></div>
+          <div class="shot"><img data-shot="followups" src="img/sq-followups.webp" width="1400" height="1067" alt="Lista e ndjekjeve me vaksinat që afrojnë dhe ato të vonuara" data-i18n-alt="alt.followups" loading="lazy"></div>
+          <div><span class="tag" data-i18n="k1.tag">Ndjekjet</span><h3 data-i18n="k1.t">Asnjë vaksinë e harruar</h3><p data-i18n="k1.d">Çdo kafshë që duhet thirrur, me më urgjentët në krye dhe ditët e vonesës. Një klik hap WhatsApp me kujtesën të shkruar gati, me emrin e klinikës.</p><div class="nums"><div><b data-i18n="k1.n1">1 klik</b><span data-i18n="k1.n1d">për të hapur kujtesën</span></div><div><b>0</b><span data-i18n="k1.n2d">fletore në letër</span></div></div></div>
         </article>
         <article class="mid c-mint">
-          <div class="shot"><img data-shot="pet" src="img/en-pet.webp" width="1400" height="1067" alt="A pet record in VetApp, with its vaccinations" data-i18n-alt="alt.pet" loading="lazy"></div>
-          <div><span class="tag" data-i18n="k2.tag">Medical records</span><h3 data-i18n="k2.t">The whole history, one page</h3><p data-i18n="k2.d">Vaccines, treatments, visit notes and lab results together. Print the vaccine booklet and rabies certificate in Albanian or English.</p></div>
+          <div class="shot"><img data-shot="pet" src="img/sq-pet.webp" width="1400" height="1067" alt="Kartela e një kafshe në VetApp, me vaksinat" data-i18n-alt="alt.pet" loading="lazy"></div>
+          <div><span class="tag" data-i18n="k2.tag">Kartela mjekësore</span><h3 data-i18n="k2.t">E gjithë historia, në një faqe</h3><p data-i18n="k2.d">Vaksinat, trajtimet, vizitat dhe analizat bashkë. Libreza e vaksinave dhe certifikata e tërbimit printohen në shqip ose në anglisht.</p></div>
         </article>
         <article class="c-mint">
-          <div class="shot"><img data-shot="invoice" src="img/en-invoice.webp" width="1400" height="1067" alt="An invoice in VetApp, with its items and payment" data-i18n-alt="alt.invoice" loading="lazy"></div>
-          <div><span class="tag" data-i18n="k3.tag">Invoices</span><h3 data-i18n="k3.t">Paid in a minute</h3><p data-i18n="k3.d">Partial payments, a clean PDF with your clinic's details, and the stock updates itself.</p><p class="aside" data-i18n="k3.note">Invoices are for your records and your clients. Fiscal receipts still come from your fiscal system.</p></div>
+          <div class="shot"><img data-shot="invoice" src="img/sq-invoice.webp" width="1400" height="1067" alt="Një faturë në VetApp, me artikujt dhe pagesën" data-i18n-alt="alt.invoice" loading="lazy"></div>
+          <div><span class="tag" data-i18n="k3.tag">Faturat</span><h3 data-i18n="k3.t">E paguar për një minutë</h3><p data-i18n="k3.d">Pagesa me këste, PDF e pastër me të dhënat e klinikës, dhe inventari përditësohet vetë.</p><p class="aside" data-i18n="k3.note">Faturat shërbejnë për evidencën tuaj dhe për klientët. Kuponi fiskal vazhdon të dalë nga sistemi juaj i fiskalizimit.</p></div>
         </article>
         <article class="c-sand">
-          <div class="shot"><img data-shot="inventory" src="img/en-inventory.webp" width="1400" height="1067" alt="The inventory list with stock levels and margins" data-i18n-alt="alt.inventory" loading="lazy"></div>
-          <div><span class="tag" data-i18n="k4.tag">Inventory</span><h3 data-i18n="k4.t">Stock under control</h3><p data-i18n="k4.d">A warning when a product runs low, lots and expiry dates, and cost and margin for every product.</p></div>
+          <div class="shot"><img data-shot="inventory" src="img/sq-inventory.webp" width="1400" height="1067" alt="Inventari me gjendjen dhe marzhet e produkteve" data-i18n-alt="alt.inventory" loading="lazy"></div>
+          <div><span class="tag" data-i18n="k4.tag">Inventari</span><h3 data-i18n="k4.t">Inventari nën kontroll</h3><p data-i18n="k4.d">Lajmërim kur një produkt po mbaron, lotet dhe afatet e skadimit, kosto dhe marzh për çdo produkt.</p></div>
         </article>
         <article class="c-mint">
-          <div class="shot"><img data-shot="statistics" src="img/en-statistics.webp" width="1400" height="1067" alt="Statistics with revenue by day and by category" data-i18n-alt="alt.statistics" loading="lazy"></div>
-          <div><span class="tag" data-i18n="k5.tag">Statistics</span><span class="pro" data-i18n="pro">Pro</span><h3 data-i18n="k5.t">Know your real profit</h3><p data-i18n="k5.d">Revenue minus product cost and expenses, by day, month or category. CSV export for your accountant.</p></div>
+          <div class="shot"><img data-shot="statistics" src="img/sq-statistics.webp" width="1400" height="1067" alt="Statistikat me xhiron sipas ditës dhe kategorisë" data-i18n-alt="alt.statistics" loading="lazy"></div>
+          <div><span class="tag" data-i18n="k5.tag">Statistikat</span><span class="pro" data-i18n="pro">Pro</span><h3 data-i18n="k5.t">Fitimi i vërtetë, i qartë</h3><p data-i18n="k5.d">Xhiroja pa koston e mallit dhe shpenzimet, sipas ditës, muajit ose kategorisë. Eksport CSV për kontabilistin.</p></div>
         </article>
       </div>
     </div>
@@ -430,55 +462,55 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
   <section id="all">
     <div class="wrap">
       <div class="head reveal">
-        <span class="pill pill-primary" data-i18n="a.eyebrow">Features</span>
-        <h2 data-i18n="a.title">Everything a clinic needs, in one app.</h2>
-        <p data-i18n="a.lead">More than 20 tools, built together with a working clinic. This is what your team gets from the first day. Tools marked Pro come with the Pro plan.</p>
+        <span class="pill pill-primary" data-i18n="a.eyebrow">Funksionet</span>
+        <h2 data-i18n="a.title">Gjithçka që i duhet klinikës, në një aplikacion.</h2>
+        <p data-i18n="a.lead">Mbi 20 funksione, të ndërtuara krah për krah me një klinikë veterinare. Ja çfarë merr stafi juaj që ditën e parë. Funksionet me shenjën Pro vijnë me paketën Pro.</p>
       </div>
       <div class="groups reveal">
         <article class="grp g-wide c-deep">
-          <h3 data-i18n="g1">Medical records</h3>
+          <h3 data-i18n="g1">Kartela mjekësore</h3>
           <ul>
-            <li><b data-i18n="g1.m1.t">Pet record</b><p data-i18n="g1.m1.d">Species, breed, age, weight and the full history of every animal, linked to its owner.</p></li>
-            <li><b><span data-i18n="g1.m2.t">Visit notes (SOAP)</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g1.m2.d">Complaint, exam, diagnosis and plan, with temperature, heart rate and a weight chart over time.</p></li>
-            <li><b data-i18n="g1.m3.t">Vaccines and booklet</b><p data-i18n="g1.m3.d">Vaccinations and antiparasitics with their next due date. Print the vaccine booklet and rabies certificate as PDF.</p></li>
-            <li><b><span data-i18n="g1.m4.t">Prescriptions</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g1.m4.d">The dose per kg is worked out from the pet's weight, and the prescription prints ready for the owner.</p></li>
-            <li><b><span data-i18n="g1.m5.t">Lab results</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g1.m5.d">Record blood work and other tests with their values, and keep the lab's report attached.</p></li>
-            <li><b data-i18n="g1.m6.t">Several pets at once</b><p data-i18n="g1.m6.d">Vaccinate a litter or all of an owner's animals in one step, with a single invoice.</p></li>
+            <li><b data-i18n="g1.m1.t">Kartela e kafshës</b><p data-i18n="g1.m1.d">Lloji, raca, mosha, pesha dhe e gjithë historia e kafshës, e lidhur me pronarin.</p></li>
+            <li><b><span data-i18n="g1.m2.t">Vizita (SOAP)</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g1.m2.d">Ankesa, ekzaminimi, diagnoza dhe plani i trajtimit, me temperaturën, pulsin dhe grafikun e peshës.</p></li>
+            <li><b data-i18n="g1.m3.t">Vaksinat dhe libreza</b><p data-i18n="g1.m3.d">Vaksinat dhe antiparazitarët me datën e dozës së radhës. Libreza e vaksinave dhe certifikata e tërbimit dalin në PDF.</p></li>
+            <li><b><span data-i18n="g1.m4.t">Recetat</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g1.m4.d">Doza për kg llogaritet nga pesha e kafshës. Receta printohet gati për pronarin.</p></li>
+            <li><b><span data-i18n="g1.m5.t">Analizat</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g1.m5.d">Hidhni rezultatet e gjakut dhe analizave të tjera, me raportin e laboratorit bashkëngjitur.</p></li>
+            <li><b data-i18n="g1.m6.t">Disa kafshë njëherësh</b><p data-i18n="g1.m6.d">Vaksinoni të gjithë këlyshët e një pjelle ose të gjitha kafshët e një pronari me një veprim, me një faturë të vetme.</p></li>
           </ul>
         </article>
         <article class="grp g-mid c-mint">
-          <h3 data-i18n="g2">Front desk</h3>
+          <h3 data-i18n="g2">Recepsioni</h3>
           <ul>
-            <li><b data-i18n="g2.m1.t">Dashboard</b><p data-i18n="g2.m1.d">Today's appointments, vaccines due today and this week, low stock and this month's revenue.</p></li>
-            <li><b data-i18n="g2.m2.t">Appointment calendar</b><p data-i18n="g2.m2.d">Day and week views for the whole team, with repeat visits booked every few weeks.</p></li>
-            <li><b data-i18n="g2.m3.t">Follow-ups and WhatsApp</b><p data-i18n="g2.m3.d">A call list of due and overdue treatments. One tap opens WhatsApp with the message already written.</p></li>
-            <li><b data-i18n="g2.m4.t">Clients</b><p data-i18n="g2.m4.d">Find any owner or pet in seconds from the search bar, with their balance, visits and notes.</p></li>
+            <li><b data-i18n="g2.m1.t">Paneli kryesor</b><p data-i18n="g2.m1.d">Takimet e ditës, vaksinat që skadojnë sot ose këtë javë, produktet që po mbarojnë dhe xhiroja e muajit.</p></li>
+            <li><b data-i18n="g2.m2.t">Kalendari i takimeve</b><p data-i18n="g2.m2.d">Pamje ditore dhe javore për gjithë stafin. Takimet periodike caktohen një herë, për çdo disa javë.</p></li>
+            <li><b data-i18n="g2.m3.t">Ndjekjet dhe WhatsApp</b><p data-i18n="g2.m3.d">Lista e kafshëve me vaksina në afat ose të vonuara. Një klik hap WhatsApp me mesazhin gati.</p></li>
+            <li><b data-i18n="g2.m4.t">Klientët</b><p data-i18n="g2.m4.d">Gjeni çdo pronar ose kafshë brenda sekondash, me borxhin, vizitat dhe shënimet.</p></li>
           </ul>
         </article>
         <article class="grp c-sand">
-          <h3 data-i18n="g3">Money</h3>
+          <h3 data-i18n="g3">Financat</h3>
           <ul>
-            <li><b data-i18n="g3.m1.t">Invoices and payments</b><p data-i18n="g3.m1.d">Invoice services and products, take partial payments, print a PDF and see who still owes.</p></li>
-            <li><b><span data-i18n="g3.m2.t">Expenses</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g3.m2.d">Rent, salaries, utilities and the clinic's other costs, sorted into 12 categories.</p></li>
-            <li><b><span data-i18n="g3.m3.t">Statistics</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g3.m3.d">Revenue, profit and margin by day and category, best sellers, and CSV export for your accountant.</p></li>
+            <li><b data-i18n="g3.m1.t">Faturat dhe pagesat</b><p data-i18n="g3.m1.d">Faturoni shërbime dhe produkte, pranoni pagesa me këste, printoni PDF dhe shihni kush ka detyrime.</p></li>
+            <li><b><span data-i18n="g3.m2.t">Shpenzimet</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g3.m2.d">Qiraja, pagat, dritat dhe shpenzimet e tjera të klinikës, në 12 kategori.</p></li>
+            <li><b><span data-i18n="g3.m3.t">Statistikat</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g3.m3.d">Xhiroja, fitimi dhe marzhi sipas ditës dhe kategorisë, produktet më të shitura dhe eksport CSV për kontabilistin.</p></li>
           </ul>
         </article>
         <article class="grp c-info">
-          <h3 data-i18n="g4">Stock</h3>
+          <h3 data-i18n="g4">Inventari</h3>
           <ul>
-            <li><b data-i18n="g4.m1.t">Inventory</b><p data-i18n="g4.m1.d">Medicines and products with stock levels, cost, margin and a reorder point for each.</p></li>
-            <li><b><span data-i18n="g4.m2.t">Lots and expiry dates</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g4.m2.d">Record the lot and expiry date on delivery, see what expires soon and take it off the shelf.</p></li>
-            <li><b data-i18n="g4.m3.t">Purchases and suppliers</b><p data-i18n="g4.m3.d">Purchase orders, deliveries into stock and what you owe each supplier.</p></li>
-            <li><b data-i18n="g4.m4.t">Services price list</b><p data-i18n="g4.m4.d">Your consultations, surgeries and vaccines with their prices, started from a ready-made list.</p></li>
+            <li><b data-i18n="g4.m1.t">Inventari</b><p data-i18n="g4.m1.d">Ilaçet dhe produktet me gjendjen, koston, marzhin dhe sasinë minimale për riporosi.</p></li>
+            <li><b><span data-i18n="g4.m2.t">Lotet dhe afatet</span><span class="pro" data-i18n="pro">Pro</span></b><p data-i18n="g4.m2.d">Shënoni lotin dhe afatin e skadimit kur vjen malli, shihni çfarë skadon së shpejti dhe hiqeni nga gjendja.</p></li>
+            <li><b data-i18n="g4.m3.t">Blerjet dhe furnitorët</b><p data-i18n="g4.m3.d">Porositë te furnitorët, futja e mallit në inventar dhe detyrimet ndaj secilit furnitor.</p></li>
+            <li><b data-i18n="g4.m4.t">Lista e shërbimeve</b><p data-i18n="g4.m4.d">Vizitat, ndërhyrjet dhe vaksinat me çmimet tuaja, duke nisur nga një listë e gatshme.</p></li>
           </ul>
         </article>
         <article class="grp c-teal">
-          <h3 data-i18n="g5">Running the clinic</h3>
+          <h3 data-i18n="g5">Administrimi</h3>
           <ul>
-            <li><b data-i18n="g5.m1.t">Users and permissions</b><p data-i18n="g5.m1.d">Roles for vets and the front desk, and control over who sees prices, profit or expenses.</p></li>
-            <li><b data-i18n="g5.m2.t">Activity log</b><p data-i18n="g5.m2.d">See who changed what and when, with the record before and after.</p></li>
-            <li><b data-i18n="g5.m3.t">Excel import</b><p data-i18n="g5.m3.d">Bring in your clients, pets, services, products and suppliers from a spreadsheet.</p></li>
-            <li><b data-i18n="g5.m4.t">Albanian and English</b><p data-i18n="g5.m4.d">Every screen, PDF and message in both languages. Each user picks their own.</p></li>
+            <li><b data-i18n="g5.m1.t">Përdoruesit dhe të drejtat</b><p data-i18n="g5.m1.d">Role për veterinerët dhe recepsionin. Ju vendosni kush sheh çmimet, fitimin ose shpenzimet.</p></li>
+            <li><b data-i18n="g5.m2.t">Historiku i ndryshimeve</b><p data-i18n="g5.m2.d">Kush ndryshoi çfarë dhe kur, me vlerat para dhe pas ndryshimit.</p></li>
+            <li><b data-i18n="g5.m3.t">Import nga Excel</b><p data-i18n="g5.m3.d">Klientët, kafshët, shërbimet, produktet dhe furnitorët hidhen direkt nga Excel-i.</p></li>
+            <li><b data-i18n="g5.m4.t">Shqip dhe anglisht</b><p data-i18n="g5.m4.d">Çdo ekran, PDF dhe mesazh në të dyja gjuhët. Secili përdorues zgjedh gjuhën e vet.</p></li>
           </ul>
         </article>
       </div>
@@ -488,18 +520,18 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
   <section id="why">
     <div class="wrap team">
       <div class="team-visual reveal" aria-hidden="true">
-        <div class="frame"><img data-shot="dashboard" src="img/en-dashboard.webp" width="1800" height="1125" alt="" loading="lazy"></div>
-        <div class="phone"><img data-shot="phone" src="img/en-phone.webp" width="600" height="1298" alt="" loading="lazy"></div>
+        <div class="frame"><img data-shot="dashboard" src="img/sq-dashboard.webp" width="1800" height="1125" alt="" loading="lazy"></div>
+        <div class="phone"><img data-shot="phone" src="img/sq-phone.webp" width="600" height="1298" alt="" loading="lazy"></div>
       </div>
       <div class="reveal">
-        <span class="pill pill-primary" data-i18n="w.eyebrow">For your whole team</span>
-        <h2 data-i18n="w.title">An app your staff will actually open.</h2>
-        <p class="lead" data-i18n="w.lead">Nothing to install. VetApp runs in the browser on any computer, tablet or phone, and we host it, back it up and keep it updated.</p>
+        <span class="pill pill-primary" data-i18n="w.eyebrow">Për gjithë stafin</span>
+        <h2 data-i18n="w.title">Një aplikacion që stafi e përdor me qejf.</h2>
+        <p class="lead" data-i18n="w.lead">Pa asgjë për të instaluar. VetApp hapet nga shfletuesi në çdo kompjuter, tablet ose telefon, ndërsa serverin, kopjet rezervë dhe përditësimet i mbajmë ne.</p>
         <ul class="checks">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="w.l1">Roles for vets and the front desk, with control over who sees prices and profit</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="w.l2">Daily backups, secure sign-in and an activity log of who changed what</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="w.l3">We move your data from Excel or paper before your first day</span></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="w.l4">Support in Albanian from a real person, on WhatsApp or the phone</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="w.l1">Role për veterinerët dhe recepsionin, ku ju vendosni kush sheh çmimet dhe fitimin</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="w.l2">Kopje rezervë çdo ditë, hyrje e mbrojtur dhe historik se kush ndryshoi çfarë</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="w.l3">Të dhënat nga Excel-i ose nga letra i hedhim ne, para ditës suaj të parë</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="w.l4">Asistencë në shqip nga një person real, në WhatsApp ose në telefon</span></li>
         </ul>
       </div>
     </div>
@@ -509,15 +541,15 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
     <div class="wrap">
       <div class="head-row reveal">
         <div class="head">
-          <span class="pill pill-primary" data-i18n="st.eyebrow">Getting started</span>
-          <h2 data-i18n="st.title">Up and running in three steps.</h2>
+          <span class="pill pill-primary" data-i18n="st.eyebrow">Si nisim</span>
+          <h2 data-i18n="st.title">Gati për punë në tre hapa.</h2>
         </div>
-        <a class="more" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.demo">Book a demo</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="more" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.demo">Rezervoni një demo</span> <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <ol class="steps reveal">
-        <li class="c-deep"><span class="tag" data-i18n="st1.n">Step 1</span><strong data-i18n="st1.t">Demo</strong><p data-i18n="st1.d">We show you VetApp in 20 minutes, at your clinic or online.</p></li>
-        <li class="c-mint"><span class="tag" data-i18n="st2.n">Step 2</span><strong data-i18n="st2.t">Setup</strong><p data-i18n="st2.d">We set up your clinic, prices and staff accounts, and import your records.</p></li>
-        <li class="c-teal"><span class="tag" data-i18n="st3.n">Step 3</span><strong data-i18n="st3.t">Go live</strong><p data-i18n="st3.d">Your team gets a training session and starts the next morning. We stay a message away.</p></li>
+        <li class="c-deep"><span class="tag" data-i18n="st1.n">Hapi 1</span><strong data-i18n="st1.t">Demo</strong><p data-i18n="st1.d">Ju prezantojmë VetApp për 20 minuta, në klinikë ose online.</p></li>
+        <li class="c-mint"><span class="tag" data-i18n="st2.n">Hapi 2</span><strong data-i18n="st2.t">Përgatitja</strong><p data-i18n="st2.d">Konfigurojmë klinikën, çmimet dhe llogaritë e stafit, dhe hedhim të dhënat tuaja.</p></li>
+        <li class="c-teal"><span class="tag" data-i18n="st3.n">Hapi 3</span><strong data-i18n="st3.t">Nisja</strong><p data-i18n="st3.d">Stafi trajnohet dhe nis punën që të nesërmen. Për çdo gjë, jemi një mesazh larg.</p></li>
       </ol>
     </div>
   </section>
@@ -526,7 +558,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
     <div class="wrap reveal">
       <div class="proof-band">
         <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>
-        <p data-i18n="proof">VetApp started inside an Albanian veterinary clinic and is used there every day. New features come from what vets ask for.</p>
+        <p data-i18n="proof">VetApp lindi brenda një klinike veterinare në Shqipëri dhe përdoret aty çdo ditë. Funksionet e reja vijnë nga ajo që kërkojnë veterinerët.</p>
       </div>
     </div>
   </section>
@@ -534,68 +566,67 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
   <section id="pricing">
     <div class="wrap">
       <div class="head reveal">
-        <span class="pill pill-primary" data-i18n="p.eyebrow">Pricing</span>
-        <h2 data-i18n="p.title">Two plans per clinic. Setup and training included in both.</h2>
+        <span class="pill pill-primary" data-i18n="p.eyebrow">Çmimi</span>
+        <h2 data-i18n="p.title">Dy paketa për klinikë. Instalimi dhe trajnimi falas në të dyja.</h2>
       </div>
       <div class="prices reveal">
         <div class="price c-tray">
-          <span class="tag" data-i18n="pb.t">Base</span>
-          <div class="amount" style="margin-top:12px"><b>3&nbsp;000</b><small data-i18n="lek">Lek</small><span data-i18n="p.per">per clinic, per month</span></div>
+          <span class="tag" data-i18n="pb.t">Bazë</span>
+          <div class="amount" style="margin-top:12px"><b>3&nbsp;000</b><small data-i18n="lek">Lekë</small><span data-i18n="p.per">për klinikë, në muaj</span></div>
           <ul class="checks">
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pb.l1">Every tool not marked Pro, unlimited clients and pets</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pb.l2">Up to 3 staff accounts</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l3">Hosting, daily backups and updates</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l4">Data import, setup and training</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l5">Support on WhatsApp and phone</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pb.l1">Çdo funksion pa shenjën Pro, pa limit klientësh dhe kafshësh</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pb.l2">Deri në 3 llogari për stafin</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l3">Serveri, kopjet rezervë ditore dhe përditësimet</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l4">Hedhja e të dhënave, konfigurimi dhe trajnimi</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p1.l5">Asistencë në WhatsApp dhe në telefon</span></li>
           </ul>
           <div class="row">
-            <a class="btn btn-outlined" data-wa="base" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.base">Choose Base</span></a>
+            <a class="btn btn-outlined" data-wa="base" href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.base">Zgjidhni Bazë</span></a>
           </div>
         </div>
         <div class="price c-teal">
-          <span class="tag" data-i18n="pp.t">Pro</span>
-          <div class="amount" style="margin-top:12px"><b>4&nbsp;000</b><small data-i18n="lek">Lek</small><span data-i18n="p.per">per clinic, per month</span></div>
+          <span class="tag" data-i18n="pp.t">Pro</span><span class="trial-note" data-i18n="pp.trial">Prova falas bëhet me këtë paketë</span>
+          <div class="amount" style="margin-top:12px"><b>4&nbsp;000</b><small data-i18n="lek">Lekë</small><span data-i18n="p.per">për klinikë, në muaj</span></div>
           <ul class="checks">
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l1">Everything in Base</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l2">Visit notes, prescriptions and lab results</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l3">Statistics, profit and expenses</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l4">Lots and expiry dates</span></li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l5">Unlimited staff accounts and priority support</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l1">Gjithçka që ka paketa Bazë</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l2">Vizitat, recetat dhe analizat</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l3">Statistikat, fitimi dhe shpenzimet</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l4">Lotet dhe afatet e skadimit</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="pp.l5">Llogari pa limit për stafin dhe asistencë me përparësi</span></li>
           </ul>
           <div class="row">
-            <a class="btn btn-light" data-wa="pro" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.pro">Choose Pro</span></a>
+            <a class="btn btn-light" data-wa="pro" href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.pro">Zgjidhni Pro</span></a>
           </div>
         </div>
         <div class="price trial c-mint">
-          <span class="tag" data-i18n="p2.t">Free trial</span>
-          <div class="amount" style="margin-top:12px"><b data-i18n="p2.v">30 days</b></div>
-          <p style="margin-top:18px" data-i18n="p2.d">Try every Pro feature with your own team before you pay anything. No card, nothing to cancel. We set it up and show your staff how it works.</p>
+          <span class="tag" data-i18n="p2.t">Provë falas</span>
+          <div class="amount" style="margin-top:12px"><b data-i18n="p2.v">30 ditë</b></div>
+          <p style="margin-top:18px" data-i18n="p2.d">Provoni të gjitha funksionet Pro me stafin tuaj pa paguar asgjë. Pa kartë bankare, pa detyrime. Ne e konfigurojmë dhe ia shpjegojmë stafit.</p>
           <div class="row">
-            <a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.start">Start free trial</span> <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn btn-outlined" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.demo">Book a demo</span></a>
+            <a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.start">Provoni falas</span> <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-outlined" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.demo">Rezervoni një demo</span></a>
           </div>
         </div>
       </div>
-    </div>
-      </div>
+      <p class="terms"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="p.wa">Çdo buton i paketave hap një bisedë në WhatsApp me ne. Preferoni të telefononi?</span> <a href="tel:+355693329477">069 332 9477</a></p>
     </div>
   </section>
 
   <section id="faq">
     <div class="wrap faq-grid">
       <div class="head reveal" style="margin-bottom:0">
-        <span class="pill pill-primary" data-i18n="q.eyebrow">FAQ</span>
-        <h2 data-i18n="q.title">Questions clinics ask us.</h2>
-        <p><span data-i18n="q.more">Something else?</span> <a data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="q.more2">Message us on WhatsApp</span></a><span data-i18n="q.more3"> and a real person answers.</span></p>
+        <span class="pill pill-primary" data-i18n="q.eyebrow">Pyetje</span>
+        <h2 data-i18n="q.title">Pyetjet që na bëjnë më shpesh.</h2>
+        <p><span data-i18n="q.more">Keni një pyetje tjetër?</span> <a data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="q.more2">Na shkruani në WhatsApp</span></a><span data-i18n="q.more3"> dhe ju përgjigjet një person real.</span></p>
       </div>
       <div class="faq reveal">
-          <details open><summary><span data-i18n="q1.q">Do I need to install anything?</span></summary><p data-i18n="q1.a">No. VetApp runs in the browser on any computer, tablet or phone. We host it, back it up and keep it updated.</p></details>
-          <details><summary><span data-i18n="q2.q">Can you move our existing records?</span></summary><p data-i18n="q2.a">Yes. Send us your Excel files, or tell us what you use today, and we import your clients, pets, services, products and suppliers.</p></details>
-          <details><summary><span data-i18n="q3.q">Does the free trial need a card?</span></summary><p data-i18n="q3.a">No. The 30 days are free and there is nothing to cancel. If you keep VetApp, it is 3,000 Lek a month for Base or 4,000 Lek for Pro.</p></details>
-          <details><summary><span data-i18n="q4.q">How do the WhatsApp reminders work?</span></summary><p data-i18n="q4.a">From the follow-ups list or a client's page, one tap opens WhatsApp with the reminder already written and signed with your clinic's name and phone. You check it and press send.</p></details>
-          <details><summary><span data-i18n="q5.q">Can my staff use it in Albanian?</span></summary><p data-i18n="q5.a">Yes. Every screen, PDF and message is in Albanian and English, and each user picks their own language.</p></details>
-          <details><summary><span data-i18n="q6.q">Are the invoices fiscal?</span></summary><p data-i18n="q6.a">Not yet. VetApp invoices are for your records and your clients. Fiscal receipts still come from your fiscal system.</p></details>
-          <details><summary><span data-i18n="q7.q">Who can see our data?</span></summary><p data-i18n="q7.a">Only your team. Each clinic has its own installation, backed up every day, and permissions decide who sees prices, profit and expenses.</p></details>
+          <details open><summary><span data-i18n="q1.q">A duhet të instaloj diçka?</span></summary><p data-i18n="q1.a">Jo. VetApp hapet nga shfletuesi, në çdo kompjuter, tablet ose telefon. Serverin, kopjet rezervë dhe përditësimet i mbajmë ne.</p></details>
+          <details><summary><span data-i18n="q2.q">A mund t'i hidhni të dhënat që kemi tashmë?</span></summary><p data-i18n="q2.a">Po. Na dërgoni skedarët Excel, ose na tregoni çfarë përdorni sot, dhe ne hedhim klientët, kafshët, shërbimet, produktet dhe furnitorët.</p></details>
+          <details><summary><span data-i18n="q3.q">A duhet kartë bankare për provën?</span></summary><p data-i18n="q3.a">Jo. 30 ditët janë falas dhe pa asnjë detyrim. Nëse vendosni të vazhdoni, kushton 3 000 Lekë në muaj për Bazë ose 4 000 Lekë për Pro.</p></details>
+          <details><summary><span data-i18n="q4.q">Si funksionojnë kujtesat në WhatsApp?</span></summary><p data-i18n="q4.a">Nga lista e ndjekjeve ose nga faqja e klientit, një klik hap WhatsApp me mesazhin gati, me emrin dhe numrin e klinikës. Ju e lexoni dhe e dërgoni.</p></details>
+          <details><summary><span data-i18n="q5.q">A e ka stafi në shqip?</span></summary><p data-i18n="q5.a">Po. Çdo ekran, PDF dhe mesazh është në shqip dhe në anglisht, dhe secili përdorues zgjedh gjuhën e vet.</p></details>
+          <details><summary><span data-i18n="q6.q">A janë faturat fiskale?</span></summary><p data-i18n="q6.a">Jo ende. Faturat e VetApp shërbejnë për evidencën tuaj dhe për klientët. Kuponi fiskal vazhdon të dalë nga sistemi juaj i fiskalizimit.</p></details>
+          <details><summary><span data-i18n="q7.q">Kush i sheh të dhënat tona?</span></summary><p data-i18n="q7.a">Vetëm stafi juaj. Çdo klinikë ka instalimin e vet, me kopje rezervë çdo ditë, dhe ju vendosni kush sheh çmimet, fitimin dhe shpenzimet.</p></details>
       </div>
     </div>
   </section>
@@ -604,13 +635,13 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
     <div class="wrap reveal">
       <div class="cta">
         <div>
-          <h2 data-i18n="c.title">Ready to run your clinic with less paperwork?</h2>
-          <p data-i18n="c.lead">Start the 30 days free, or book a 20-minute demo and we'll walk you through VetApp with your clinic's day in mind.</p>
+          <h2 data-i18n="c.title">Gati ta drejtoni klinikën me më pak burokraci?</h2>
+          <p data-i18n="c.lead">Nisni 30 ditët falas, ose rezervoni një demo prej 20 minutash dhe ju tregojmë VetApp sipas ditës së punës në klinikën tuaj.</p>
         </div>
         <div class="stack">
-          <a class="btn btn-light" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.trial">Try free for 30 days</span></a>
-          <a class="btn btn-line" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp +355 69 332 9477</a>
-          <div class="contact"><a href="tel:+355693329477"><span data-i18n="c.phone">Call us:</span> 069 332 9477</a><a href="mailto:info@vetapp.al">info@vetapp.al</a></div>
+          <a class="btn btn-light" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.trial">Provojeni falas për 30 ditë</span></a>
+          <a class="btn btn-line" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp +355 69 332 9477</a>
+          <div class="contact"><a href="tel:+355693329477"><span data-i18n="c.phone">Na telefononi:</span> 069 332 9477</a><a href="mailto:info@vetapp.al">info@vetapp.al</a></div>
         </div>
       </div>
     </div>
@@ -619,21 +650,28 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 VetApp · <span data-i18n="foot">Made in Albania, for veterinary clinics.</span></span>
-    <nav aria-label="Footer">
-      <a href="#features" data-i18n="nav.features">Features</a>
-      <a href="#why" data-i18n="nav.why">Why VetApp</a>
-      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    <span>© 2026 VetApp · <span data-i18n="foot">Krijuar në Shqipëri, për klinikat veterinare.</span></span>
+    <nav aria-label="Fundi i faqes" data-i18n-aria="aria.foot">
+      <a href="#features" data-i18n="nav.features">Funksionet</a>
+      <a href="#why" data-i18n="nav.why">Pse VetApp</a>
+      <a href="#pricing" data-i18n="nav.pricing">Çmimi</a>
+      <a href="#faq" data-i18n="nav.faq">Pyetje</a>
       <a href="tel:+355693329477">069 332 9477</a>
       <a href="mailto:info@vetapp.al">info@vetapp.al</a>
     </nav>
   </div>
 </footer>
-<div class="dock"><a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><span data-i18n="cta.trial">Try free for 30 days</span></a></div>
+<div class="dock"><a class="btn btn-primary" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.trial">Provojeni falas për 30 ditë</span></a></div>
 
 <script>
 const SQ = {
+"aria.foot": "Fundi i faqes",
+"aria.lang": "Gjuha",
+"aria.nav": "Seksionet",
+"skip": "Kalo te përmbajtja",
+"pp.trial": "Prova falas bëhet me këtë paketë",
+"hero.hint": "Hapet një bisedë në WhatsApp me ne. Ose telefononi",
+"p.wa": "Çdo buton i paketave hap një bisedë në WhatsApp me ne. Preferoni të telefononi?",
 "nav.features": "Funksionet",
 "nav.why": "Pse VetApp",
 "nav.pricing": "Çmimi",
@@ -788,7 +826,7 @@ const SQ = {
 "q2.q": "A mund t'i hidhni të dhënat që kemi tashmë?",
 "q2.a": "Po. Na dërgoni skedarët Excel, ose na tregoni çfarë përdorni sot, dhe ne hedhim klientët, kafshët, shërbimet, produktet dhe furnitorët.",
 "q3.q": "A duhet kartë bankare për provën?",
-"q3.a": "Jo. 30 ditët janë falas dhe pa asnjë detyrim. Nëse vendosni të vazhdoni, kushton 3 000 lekë në muaj për Bazë ose 4 000 lekë për Pro.",
+"q3.a": "Jo. 30 ditët janë falas dhe pa asnjë detyrim. Nëse vendosni të vazhdoni, kushton 3 000 Lekë në muaj për Bazë ose 4 000 Lekë për Pro.",
 "q4.q": "Si funksionojnë kujtesat në WhatsApp?",
 "q4.a": "Nga lista e ndjekjeve ose nga faqja e klientit, një klik hap WhatsApp me mesazhin gati, me emrin dhe numrin e klinikës. Ju e lexoni dhe e dërgoni.",
 "q5.q": "A e ka stafi në shqip?",
@@ -811,10 +849,191 @@ const SQ = {
 "wa.base": "Përshëndetje, më intereson paketa Bazë e VetApp.",
 "wa.pro": "Përshëndetje, më intereson paketa Pro e VetApp."
 };
-const EN = {"wa.text": "Hello, I'd like to see a VetApp demo.", "wa.trial": "Hello, I'd like to try VetApp free for 30 days.", "wa.base": "Hello, I'm interested in the VetApp Base plan.", "wa.pro": "Hello, I'm interested in the VetApp Pro plan."};
-document.querySelectorAll("[data-i18n]").forEach(el=>{EN[el.dataset.i18n]=el.textContent});
-document.querySelectorAll("[data-i18n-alt]").forEach(el=>{EN[el.dataset.i18nAlt]=el.alt});
-document.querySelectorAll("[data-i18n-aria]").forEach(el=>{EN[el.dataset.i18nAria]=el.getAttribute("aria-label")});
+const EN = {
+"aria.foot": "Footer",
+"aria.lang": "Language",
+"aria.nav": "Sections",
+"skip": "Skip to content",
+"pp.trial": "The free trial runs on this plan",
+"hero.hint": "Opens a WhatsApp chat with us. Or call",
+"p.wa": "Every plan button opens a WhatsApp chat with us. Prefer a call?",
+"wa.text": "Hello, I'd like to see a VetApp demo.",
+"wa.trial": "Hello, I'd like to try VetApp free for 30 days.",
+"wa.base": "Hello, I'm interested in the VetApp Base plan.",
+"wa.pro": "Hello, I'm interested in the VetApp Pro plan.",
+"brand.sub": "Veterinary Management",
+"nav.features": "Features",
+"nav.why": "Why VetApp",
+"nav.pricing": "Pricing",
+"nav.faq": "FAQ",
+"cta.trial": "Try free for 30 days",
+"hero.eyebrow": "Software for veterinary clinics in Albania",
+"hero.t1": "Less paperwork.",
+"hero.t2": "More time for the animals.",
+"hero.lead": "Medical records, appointments, WhatsApp reminders, invoices and stock in one app that works on a computer, tablet or phone, in Albanian or English.",
+"cta.features": "See what's included",
+"fact1": "a month, Base plan",
+"fact2.v": "30 days",
+"fact2": "free, no card",
+"fact3": "every screen and PDF",
+"float.t": "WhatsApp reminder ready",
+"float.d": "One tap to send",
+"strip.n": "20+ tools",
+"strip.l": "in one app",
+"strip1": "Pet records",
+"strip2": "Vaccines",
+"strip3": "Appointments",
+"strip4": "Invoices",
+"strip5": "Inventory",
+"strip6": "Statistics",
+"f.eyebrow": "Everything in one place",
+"f.title": "Every clinic task, covered.",
+"f.lead": "From the first vaccine reminder to the monthly profit report, VetApp handles the daily work so your team spends less time on paper and more time with patients.",
+"f.more": "All 20+ features",
+"k1.tag": "Follow-ups",
+"k1.t": "No vaccine forgotten",
+"k1.d": "Every pet that needs a call, soonest first, with how many days it is overdue. One tap opens WhatsApp with the reminder already written and signed with your clinic's name.",
+"k1.n1": "1 tap",
+"k1.n1d": "to open the reminder",
+"k1.n2d": "paper notebooks",
+"k2.tag": "Medical records",
+"k2.t": "The whole history, one page",
+"k2.d": "Vaccines, treatments, visit notes and lab results together. Print the vaccine booklet and rabies certificate in Albanian or English.",
+"k3.tag": "Invoices",
+"k3.t": "Paid in a minute",
+"k3.d": "Partial payments, a clean PDF with your clinic's details, and the stock updates itself.",
+"k3.note": "Invoices are for your records and your clients. Fiscal receipts still come from your fiscal system.",
+"k4.tag": "Inventory",
+"k4.t": "Stock under control",
+"k4.d": "A warning when a product runs low, lots and expiry dates, and cost and margin for every product.",
+"k5.tag": "Statistics",
+"pro": "Pro",
+"k5.t": "Know your real profit",
+"k5.d": "Revenue minus product cost and expenses, by day, month or category. CSV export for your accountant.",
+"a.eyebrow": "Features",
+"a.title": "Everything a clinic needs, in one app.",
+"a.lead": "More than 20 tools, built together with a working clinic. This is what your team gets from the first day. Tools marked Pro come with the Pro plan.",
+"g1": "Medical records",
+"g1.m1.t": "Pet record",
+"g1.m1.d": "Species, breed, age, weight and the full history of every animal, linked to its owner.",
+"g1.m2.t": "Visit notes (SOAP)",
+"g1.m2.d": "Complaint, exam, diagnosis and plan, with temperature, heart rate and a weight chart over time.",
+"g1.m3.t": "Vaccines and booklet",
+"g1.m3.d": "Vaccinations and antiparasitics with their next due date. Print the vaccine booklet and rabies certificate as PDF.",
+"g1.m4.t": "Prescriptions",
+"g1.m4.d": "The dose per kg is worked out from the pet's weight, and the prescription prints ready for the owner.",
+"g1.m5.t": "Lab results",
+"g1.m5.d": "Record blood work and other tests with their values, and keep the lab's report attached.",
+"g1.m6.t": "Several pets at once",
+"g1.m6.d": "Vaccinate a litter or all of an owner's animals in one step, with a single invoice.",
+"g2": "Front desk",
+"g2.m1.t": "Dashboard",
+"g2.m1.d": "Today's appointments, vaccines due today and this week, low stock and this month's revenue.",
+"g2.m2.t": "Appointment calendar",
+"g2.m2.d": "Day and week views for the whole team, with repeat visits booked every few weeks.",
+"g2.m3.t": "Follow-ups and WhatsApp",
+"g2.m3.d": "A call list of due and overdue treatments. One tap opens WhatsApp with the message already written.",
+"g2.m4.t": "Clients",
+"g2.m4.d": "Find any owner or pet in seconds from the search bar, with their balance, visits and notes.",
+"g3": "Money",
+"g3.m1.t": "Invoices and payments",
+"g3.m1.d": "Invoice services and products, take partial payments, print a PDF and see who still owes.",
+"g3.m2.t": "Expenses",
+"g3.m2.d": "Rent, salaries, utilities and the clinic's other costs, sorted into 12 categories.",
+"g3.m3.t": "Statistics",
+"g3.m3.d": "Revenue, profit and margin by day and category, best sellers, and CSV export for your accountant.",
+"g4": "Stock",
+"g4.m1.t": "Inventory",
+"g4.m1.d": "Medicines and products with stock levels, cost, margin and a reorder point for each.",
+"g4.m2.t": "Lots and expiry dates",
+"g4.m2.d": "Record the lot and expiry date on delivery, see what expires soon and take it off the shelf.",
+"g4.m3.t": "Purchases and suppliers",
+"g4.m3.d": "Purchase orders, deliveries into stock and what you owe each supplier.",
+"g4.m4.t": "Services price list",
+"g4.m4.d": "Your consultations, surgeries and vaccines with their prices, started from a ready-made list.",
+"g5": "Running the clinic",
+"g5.m1.t": "Users and permissions",
+"g5.m1.d": "Roles for vets and the front desk, and control over who sees prices, profit or expenses.",
+"g5.m2.t": "Activity log",
+"g5.m2.d": "See who changed what and when, with the record before and after.",
+"g5.m3.t": "Excel import",
+"g5.m3.d": "Bring in your clients, pets, services, products and suppliers from a spreadsheet.",
+"g5.m4.t": "Albanian and English",
+"g5.m4.d": "Every screen, PDF and message in both languages. Each user picks their own.",
+"w.eyebrow": "For your whole team",
+"w.title": "An app your staff will actually open.",
+"w.lead": "Nothing to install. VetApp runs in the browser on any computer, tablet or phone, and we host it, back it up and keep it updated.",
+"w.l1": "Roles for vets and the front desk, with control over who sees prices and profit",
+"w.l2": "Daily backups, secure sign-in and an activity log of who changed what",
+"w.l3": "We move your data from Excel or paper before your first day",
+"w.l4": "Support in Albanian from a real person, on WhatsApp or the phone",
+"st.eyebrow": "Getting started",
+"st.title": "Up and running in three steps.",
+"cta.demo": "Book a demo",
+"st1.n": "Step 1",
+"st1.t": "Demo",
+"st1.d": "We show you VetApp in 20 minutes, at your clinic or online.",
+"st2.n": "Step 2",
+"st2.t": "Setup",
+"st2.d": "We set up your clinic, prices and staff accounts, and import your records.",
+"st3.n": "Step 3",
+"st3.t": "Go live",
+"st3.d": "Your team gets a training session and starts the next morning. We stay a message away.",
+"proof": "VetApp started inside an Albanian veterinary clinic and is used there every day. New features come from what vets ask for.",
+"p.eyebrow": "Pricing",
+"p.title": "Two plans per clinic. Setup and training included in both.",
+"pb.t": "Base",
+"lek": "Lek",
+"p.per": "per clinic, per month",
+"pb.l1": "Every tool not marked Pro, unlimited clients and pets",
+"pb.l2": "Up to 3 staff accounts",
+"p1.l3": "Hosting, daily backups and updates",
+"p1.l4": "Data import, setup and training",
+"p1.l5": "Support on WhatsApp and phone",
+"cta.base": "Choose Base",
+"pp.t": "Pro",
+"pp.l1": "Everything in Base",
+"pp.l2": "Visit notes, prescriptions and lab results",
+"pp.l3": "Statistics, profit and expenses",
+"pp.l4": "Lots and expiry dates",
+"pp.l5": "Unlimited staff accounts and priority support",
+"cta.pro": "Choose Pro",
+"p2.t": "Free trial",
+"p2.v": "30 days",
+"p2.d": "Try every Pro feature with your own team before you pay anything. No card, nothing to cancel. We set it up and show your staff how it works.",
+"cta.start": "Start free trial",
+"q.eyebrow": "FAQ",
+"q.title": "Questions clinics ask us.",
+"q.more": "Something else?",
+"q.more2": "Message us on WhatsApp",
+"q.more3": " and a real person answers.",
+"q1.q": "Do I need to install anything?",
+"q1.a": "No. VetApp runs in the browser on any computer, tablet or phone. We host it, back it up and keep it updated.",
+"q2.q": "Can you move our existing records?",
+"q2.a": "Yes. Send us your Excel files, or tell us what you use today, and we import your clients, pets, services, products and suppliers.",
+"q3.q": "Does the free trial need a card?",
+"q3.a": "No. The 30 days are free and there is nothing to cancel. If you keep VetApp, it is 3 000 Lek a month for Base or 4 000 Lek for Pro.",
+"q4.q": "How do the WhatsApp reminders work?",
+"q4.a": "From the follow-ups list or a client's page, one tap opens WhatsApp with the reminder already written and signed with your clinic's name and phone. You check it and press send.",
+"q5.q": "Can my staff use it in Albanian?",
+"q5.a": "Yes. Every screen, PDF and message is in Albanian and English, and each user picks their own language.",
+"q6.q": "Are the invoices fiscal?",
+"q6.a": "Not yet. VetApp invoices are for your records and your clients. Fiscal receipts still come from your fiscal system.",
+"q7.q": "Who can see our data?",
+"q7.a": "Only your team. Each clinic has its own installation, backed up every day, and permissions decide who sees prices, profit and expenses.",
+"c.title": "Ready to run your clinic with less paperwork?",
+"c.lead": "Start the 30 days free, or book a 20-minute demo and we'll walk you through VetApp with your clinic's day in mind.",
+"c.phone": "Call us:",
+"foot": "Made in Albania, for veterinary clinics.",
+"alt.dashboard": "The VetApp dashboard with sample data",
+"alt.phone": "The VetApp dashboard on a phone",
+"alt.followups": "The follow-ups list with vaccines due and overdue",
+"alt.pet": "A pet record in VetApp, with its vaccinations",
+"alt.invoice": "An invoice in VetApp, with its items and payment",
+"alt.inventory": "The inventory list with stock levels and margins",
+"alt.statistics": "Statistics with revenue by day and by category",
+"menu": "Menu"
+};
 
 function setLang(l){
   const d=l==="sq"?SQ:EN;
@@ -837,8 +1056,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 
 let saved=null;
 try{saved=localStorage.getItem("vetapp-site-lang")}catch(e){}
-if(!saved && /^sq\b/i.test(navigator.language||"")) saved="sq";
-setLang(saved==="sq"?"sq":"en");
+setLang(saved==="en"?"en":"sq");
+// Phone bar: only once the hero button has scrolled away, and not over the closing block.
+(function(){const dock=document.querySelector(".dock"),hero=document.querySelector(".hero .actions"),end=document.getElementById("contact");
+if(!dock||!hero||!("IntersectionObserver" in window)){dock&&dock.classList.add("show");return}
+let heroOn=true,endOn=false;const upd=()=>dock.classList.toggle("show",!heroOn&&!endOn);
+new IntersectionObserver(e=>{heroOn=e[0].isIntersecting;upd()}).observe(hero);
+new IntersectionObserver(e=>{endOn=e[0].isIntersecting;upd()}).observe(end);})();
+
 </script>
 </body>
 </html>
