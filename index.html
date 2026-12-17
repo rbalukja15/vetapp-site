@@ -323,12 +323,14 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
 .hero .pill{white-space:normal}
 .seg button{min-height:44px;min-width:44px}
 .menu-btn{width:44px;height:44px}
-.foot a,.contact a{display:inline-flex;align-items:center;min-height:44px}
+.foot a,.contact a{display:inline-flex;align-items:center;gap:.3em;min-height:44px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:900px) and (min-width:761px){.bar .cta-top{display:inline-flex}}
 @media (max-width:760px){.dock{transform:translateY(110%);transition:transform var(--dur-base) var(--ease-settle)}.dock.show{transform:none}}
 .facts b span{display:inline;font-size:.6em;font-weight:600;color:inherit;letter-spacing:0}
 .price .trial-note{align-self:flex-start;margin:8px 0 0}
+.proof-sec{padding-top:48px}
+.foot>span{line-height:1.7}
 </style>
 </head>
 <body id="top">
@@ -423,6 +425,15 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
       <ul><li><span data-i18n="strip1">Kartelat</span></li><li><span data-i18n="strip2">Vaksinat</span></li><li><span data-i18n="strip3">Takimet</span></li><li><span data-i18n="strip4">Faturat</span></li><li><span data-i18n="strip5">Inventari</span></li><li><span data-i18n="strip6">Statistikat</span></li></ul>
     </div>
   </div>
+
+  <section class="proof-sec">
+    <div class="wrap reveal">
+      <div class="proof-band">
+        <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>
+        <p data-i18n="proof">VetApp lindi te Bota e Kafshëve në Elbasan dhe përdoret aty çdo ditë. Funksionet e reja vijnë nga ajo që kërkojnë veterinerët.</p>
+      </div>
+    </div>
+  </section>
 
   <section id="features">
     <div class="wrap">
@@ -554,14 +565,6 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
     </div>
   </section>
 
-  <section>
-    <div class="wrap reveal">
-      <div class="proof-band">
-        <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg></span>
-        <p data-i18n="proof">VetApp lindi brenda një klinike veterinare në Shqipëri dhe përdoret aty çdo ditë. Funksionet e reja vijnë nga ajo që kërkojnë veterinerët.</p>
-      </div>
-    </div>
-  </section>
 
   <section id="pricing">
     <div class="wrap">
@@ -608,7 +611,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
           </div>
         </div>
       </div>
-      <p class="terms"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="p.wa">Çdo buton i paketave hap një bisedë në WhatsApp me ne. Preferoni të telefononi?</span> <a href="tel:+355693329477">069 332 9477</a></p>
+      <p class="terms"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="p.terms">Pagesë mujore, anulojeni kur të doni.</span> <span data-i18n="p.wa">Çdo buton i paketave hap një bisedë në WhatsApp me ne. Preferoni të telefononi?</span> <a href="tel:+355693329477">069 332 9477</a></p>
     </div>
   </section>
 
@@ -640,7 +643,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
         </div>
         <div class="stack">
           <a class="btn btn-light" data-wa="trial" href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="cta.trial">Provojeni falas për 30 ditë</span></a>
-          <a class="btn btn-line" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp +355 69 332 9477</a>
+          <a class="btn btn-line" data-wa href="https://wa.me/355693329477" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp +355 69 332 9477</a>
           <div class="contact"><a href="tel:+355693329477"><span data-i18n="c.phone">Na telefononi:</span> 069 332 9477</a><a href="mailto:info@vetapp.al">info@vetapp.al</a></div>
         </div>
       </div>
@@ -650,7 +653,7 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 VetApp · <span data-i18n="foot">Krijuar në Shqipëri, për klinikat veterinare.</span></span>
+    <span>© 2026 VetApp · Romarjo Balukja PF · NIPT M11503014P<br><span data-i18n="foot">Krijuar në Shqipëri, për klinikat veterinare.</span></span>
     <nav aria-label="Fundi i faqes" data-i18n-aria="aria.foot">
       <a href="#features" data-i18n="nav.features">Funksionet</a>
       <a href="#why" data-i18n="nav.why">Pse VetApp</a>
@@ -658,6 +661,8 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
       <a href="#faq" data-i18n="nav.faq">Pyetje</a>
       <a href="tel:+355693329477">069 332 9477</a>
       <a href="mailto:info@vetapp.al">info@vetapp.al</a>
+      <a href="privatesia.html" data-i18n="nav.privacy">Privatësia</a>
+      <a href="kushtet.html" data-i18n="nav.terms">Kushtet</a>
     </nav>
   </div>
 </footer>
@@ -665,6 +670,9 @@ a,.btn{transition:background-color var(--dur-quick) var(--ease-settle),transform
 
 <script>
 const SQ = {
+"nav.terms": "Kushtet",
+"nav.privacy": "Privatësia",
+"p.terms": "Pagesë mujore, anulojeni kur të doni.",
 "aria.foot": "Fundi i faqes",
 "aria.lang": "Gjuha",
 "aria.nav": "Seksionet",
@@ -799,7 +807,7 @@ const SQ = {
 "st.eyebrow": "Si nisim",
 "st.title": "Gati për punë në tre hapa.",
 "cta.demo": "Rezervoni një demo",
-"proof": "VetApp lindi brenda një klinike veterinare në Shqipëri dhe përdoret aty çdo ditë. Funksionet e reja vijnë nga ajo që kërkojnë veterinerët.",
+"proof": "VetApp lindi te Bota e Kafshëve në Elbasan dhe përdoret aty çdo ditë. Funksionet e reja vijnë nga ajo që kërkojnë veterinerët.",
 "p.eyebrow": "Çmimi",
 "p.title": "Dy paketa për klinikë. Instalimi dhe trajnimi falas në të dyja.",
 "p.per": "për klinikë, në muaj",
@@ -850,6 +858,9 @@ const SQ = {
 "wa.pro": "Përshëndetje, më intereson paketa Pro e VetApp."
 };
 const EN = {
+"nav.terms": "Terms",
+"nav.privacy": "Privacy",
+"p.terms": "Billed monthly, cancel anytime.",
 "aria.foot": "Footer",
 "aria.lang": "Language",
 "aria.nav": "Sections",
@@ -979,7 +990,7 @@ const EN = {
 "st3.n": "Step 3",
 "st3.t": "Go live",
 "st3.d": "Your team gets a training session and starts the next morning. We stay a message away.",
-"proof": "VetApp started inside an Albanian veterinary clinic and is used there every day. New features come from what vets ask for.",
+"proof": "VetApp was built at Bota e Kafshëve, a veterinary clinic in Elbasan, and is used there every day. New features come from what vets ask for.",
 "p.eyebrow": "Pricing",
 "p.title": "Two plans per clinic. Setup and training included in both.",
 "pb.t": "Base",
